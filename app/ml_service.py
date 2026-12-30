@@ -26,6 +26,36 @@ class MLService:
         self.simulator_pool: list[dict[str, Any]] = []
         self.loaded = False
 
+    def _verify_active_pipeline(self) -> bool:
+        """Run a lightweight 1-row predict check to catch sklearn/xgboost pickle mismatches."""
+        if not self.active_version or self.active_version not in self.artifacts:
+            return False
+        try:
+            artifact = self.artifacts[self.active_version]
+            sample = pd.DataFrame([{
+                "distance_km": 5.0,
+                "rider_age": 28,
+                "rider_rating": 4.6,
+                "vehicle_condition": 1,
+                "multiple_deliveries": 0,
+                "prep_time_min": 10,
+                "order_hour": 19,
+                "day_of_week": 4,
+                "weather": "Sunny",
+                "traffic": "Medium",
+                "order_type": "Meal",
+                "vehicle_type": "motorcycle",
+                "festival": "No",
+                "city_type": "Metropolitan",
+                "city_code": "MUM",
+            }])
+            X_df = apply_feature_engineering(sample, artifact["priors"])
+            _ = artifact["pipeline"].predict(X_df)
+            return True
+        except Exception as exc:
+            print(f"[MLService] Loaded pipeline failed self-check ({type(exc).__name__}: {exc}).")
+            return False
+
     def load(self) -> None:
         meta_path = self.model_dir / "model_metadata.json"
         if not meta_path.exists():
@@ -34,14 +64,33 @@ class MLService:
 
         self.metadata = json.loads(meta_path.read_text(encoding="utf-8"))
         self.active_version = self.metadata.get("active_model_version")
+        self.artifacts = {}
 
         for m in self.metadata.get("models", []):
             artifact_path = self.model_dir / m["artifact_file"]
             if artifact_path.exists():
-                self.artifacts[m["model_version"]] = joblib.load(artifact_path)
+                try:
+                    self.artifacts[m["model_version"]] = joblib.load(artifact_path)
+                except Exception as exc:
+                    print(f"[MLService] Failed to load {artifact_path.name}: {exc}")
 
         if self.active_version not in self.artifacts and self.artifacts:
             self.active_version = next(iter(self.artifacts.keys()))
+
+        # If pickled artifacts fail due to sklearn/xgboost version drift on cloud deploy, retrain once automatically
+        if self.artifacts and not self._verify_active_pipeline():
+            dataset_path = Path(settings.DATASET_PATH)
+            if dataset_path.exists():
+                print("[MLService] Retraining models to match installed runtime versions...")
+                from ml.train import train_and_evaluate
+                train_and_evaluate()
+                self.metadata = json.loads(meta_path.read_text(encoding="utf-8"))
+                self.active_version = self.metadata.get("active_model_version")
+                self.artifacts = {}
+                for m in self.metadata.get("models", []):
+                    artifact_path = self.model_dir / m["artifact_file"]
+                    if artifact_path.exists():
+                        self.artifacts[m["model_version"]] = joblib.load(artifact_path)
 
         analytics_path = self.model_dir / "dataset_analytics.json"
         if analytics_path.exists():

@@ -14,6 +14,7 @@ Saves:
   - models/simulator_pool.json (held-out unseen test rows for the Delivery Operations Simulator)
 """
 import json
+import os
 import sys
 import time
 from datetime import datetime, timezone
@@ -332,10 +333,10 @@ def train_and_evaluate():
             "RandomForestRegressor",
             False,
             RandomForestRegressor(
-                n_estimators=140,
-                max_depth=16,
+                n_estimators=100 if os.getenv("APP_ENV") == "production" else 140,
+                max_depth=15 if os.getenv("APP_ENV") == "production" else 16,
                 min_samples_leaf=8,
-                n_jobs=-1,
+                n_jobs=1 if os.getenv("APP_ENV") == "production" else -1,
                 random_state=42,
             ),
         ),
@@ -353,7 +354,7 @@ def train_and_evaluate():
                 reg_alpha=0.5,
                 reg_lambda=2.0,
                 random_state=42,
-                n_jobs=-1,
+                n_jobs=1 if os.getenv("APP_ENV") == "production" else -1,
                 verbosity=0,
             ),
         ),
