@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeliverIQ — Delivery Intelligence & Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">DIQ</div>
+        <div class="brand-text">
+          <div class="brand-name">DeliverIQ</div>
+          <div class="brand-sub">Delivery Operations</div>
+        </div>
+      </div>
+
+      <nav class="nav-menu" id="navMenu">
+        <button class="nav-item active" data-view="overview">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span>Overview</span>
+        </button>
+        <button class="nav-item" data-view="orders">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          <span>Orders</span>
+          <span class="nav-badge" id="navActiveOrdersBadge">0</span>
+        </button>
+        <button class="nav-item" data-view="alerts">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          <span>Alerts & Rules</span>
+          <span class="nav-badge danger" id="navOpenAlertsBadge">0</span>
+        </button>
+        <button class="nav-item" data-view="riders">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></svg>
+          <span>Riders</span>
+        </button>
+
+        <div class="nav-divider">INTELLIGENCE</div>
+        <button class="nav-item" data-view="ml">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M12 18v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="m16.24 16.24 2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="m4.93 19.07 2.83-2.83"/><path d="m16.24 7.76 2.83-2.83"/></svg>
+          <span>ML Engine</span>
+        </button>
+        <button class="nav-item" data-view="analytics">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          <span>Analytics</span>
+        </button>
+        <button class="nav-item" data-view="simulator">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+          <span>Simulator</span>
+          <span class="nav-pill">SIM</span>
+        </button>
+
+        <div class="nav-divider">ENTERPRISE</div>
+        <button class="nav-item" data-view="integrations">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span>Integrations & API</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="worker-status-card" id="workerStatusCard">
+          <div class="status-dot live"></div>
+          <div>
+            <div class="ws-title">Automation Worker</div>
+            <div class="ws-sub" id="workerStatusText">Active</div>
+          </div>
+        </div>
+        <a href="/docs" target="_blank" class="swagger-link">OpenAPI Docs ↗</a>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 id="pageTitle">Operations Overview</h1>
+          <span class="model-chip" id="headerModelChip">Model: loading…</span>
+        </div>
+        <div class="topbar-right">
+          <label class="tenant-selector">
+            <span class="tenant-label">Restaurant</span>
+            <select id="globalRestaurantSelect">
+              <option value="">All Restaurants</option>
+            </select>
+          </label>
+          <button class="btn btn-primary" id="btnOpenCreateOrder">+ New Order</button>
+          <button class="btn btn-outline" id="btnAuthModal">Sign In</button>
+        </div>
+      </header>
+
+      <!-- Views Container -->
+      <main class="content" id="viewsContainer">
+        <!-- 1. OVERVIEW -->
+        <section class="view active" id="view-overview">
+          <div class="kpi-grid" id="overviewKpis"></div>
+
+          <div class="grid-2-asym">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Active Delay Alerts</h2>
+                  <p class="card-sub">Idempotent ML-triggered alerts awaiting operator action</p>
+                </div>
+                <button class="btn btn-sm btn-ghost" data-jump="alerts">View all</button>
+              </div>
+              <div id="overviewAlertsList" class="alert-feed"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Restaurant Performance</h2>
+                  <p class="card-sub">Average delivery time and high-risk order count</p>
+                </div>
+              </div>
+              <div class="chart-wrap sm"><canvas id="chartRestComparison"></canvas></div>
+            </div>
+          </div>
+
+          <div class="grid-2-asym">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Active Order Queue</h2>
+                  <p class="card-sub">Select a row to inspect ETA drivers, riders, and workflow history</p>
+                </div>
+                <button class="btn btn-sm btn-ghost" data-jump="orders">Manage orders</button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table" id="overviewOrdersTable">
+                  <thead>
+                    <tr>
+                      <th>Order</th>
+                      <th>Restaurant</th>
+                      <th>Conditions</th>
+                      <th>Pred / Promised</th>
+                      <th>Risk</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Prediction vs Actual</h2>
+                  <p class="card-sub">Completed orders monitoring (test replay & live)</p>
+                </div>
+              </div>
+              <div class="chart-wrap sm"><canvas id="chartLivePredActual"></canvas></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. ORDERS -->
+        <section class="view" id="view-orders">
+          <div class="card">
+            <div class="card-header wrap">
+              <div>
+                <h2>Order Management</h2>
+                <p class="card-sub">Lifecycle: PLACED → PREPARING → READY → PICKED_UP → DELIVERED</p>
+              </div>
+              <div class="filter-bar">
+                <select id="ordersStatusFilter">
+                  <option value="">All Statuses</option>
+                  <option value="ACTIVE">Active Only</option>
+                  <option value="PLACED">Placed</option>
+                  <option value="PREPARING">Preparing</option>
+                  <option value="READY">Ready</option>
+                  <option value="PICKED_UP">Picked Up</option>
+                  <option value="DELIVERED">Delivered</option>
+                </select>
+                <select id="ordersRiskFilter">
+                  <option value="">All Risk Levels</option>
+                  <option value="HIGH">High Risk</option>
+                  <option value="MEDIUM">Medium Risk</option>
+                  <option value="LOW">Low Risk</option>
+                </select>
+                <label class="toggle-inline">
+                  <input type="checkbox" id="ordersShowSimulated" checked />
+                  <span>Include simulated</span>
+                </label>
+                <button class="btn btn-sm btn-primary" id="btnCreateOrderInline">+ New Order</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="ordersTable">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Customer / Restaurant</th>
+                    <th>Dist</th>
+                    <th>Weather / Traffic</th>
+                    <th>Predicted ETA</th>
+                    <th>Promised</th>
+                    <th>Actual / Err</th>
+                    <th>Risk</th>
+                    <th>Rider</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. ALERTS & AUTOMATION -->
+        <section class="view" id="view-alerts">
+          <div class="grid-2-asym">
+            <div class="card">
+              <div class="card-header wrap">
+                <div>
+                  <h2>Delay Alert Inbox</h2>
+                  <p class="card-sub">Unique per (order, risk_level) so re-predictions never duplicate alerts</p>
+                </div>
+                <select id="alertStatusFilter">
+                  <option value="">All Alerts</option>
+                  <option value="OPEN">Open Only</option>
+                  <option value="ACKNOWLEDGED">Acknowledged</option>
+                  <option value="ACTIONED">Actioned</option>
+                  <option value="DISMISSED">Dismissed</option>
+                </select>
+              </div>
+              <div id="alertsInboxList" class="alert-feed tall"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Automation Rules</h2>
+                  <p class="card-sub">Per-restaurant delay escalation thresholds</p>
+                </div>
+                <button class="btn btn-sm btn-primary" id="btnAddRule">+ Add Rule</button>
+              </div>
+              <div id="rulesList" class="rules-list"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header wrap">
+              <div>
+                <h2>Workflow Execution Logs</h2>
+                <p class="card-sub">Audit trail of alerts, rule triggers, assignments, and retries</p>
+              </div>
+              <div class="filter-bar">
+                <button class="btn btn-sm btn-outline" id="btnRunWorkerNow">Run Worker Now</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="workflowLogsTable">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Event</th>
+                    <th>Summary</th>
+                    <th>Status</th>
+                    <th>Retries</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. RIDERS -->
+        <section class="view" id="view-riders">
+          <div class="grid-2-asym">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Rider Fleet</h2>
+                  <p class="card-sub">Availability, active workload, rating, and on-time rate</p>
+                </div>
+                <button class="btn btn-sm btn-primary" id="btnAddRider">+ Add Rider</button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table" id="ridersTable">
+                  <thead>
+                    <tr>
+                      <th>Rider</th>
+                      <th>Vehicle</th>
+                      <th>Rating</th>
+                      <th>Active Jobs</th>
+                      <th>Completed</th>
+                      <th>Avg ETA / On-Time</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Rider Recommendations</h2>
+                  <p class="card-sub">Ranked by distance, workload, rating, and vehicle fit</p>
+                </div>
+                <select id="recTrafficSelect">
+                  <option value="Low">Low Traffic</option>
+                  <option value="Medium" selected>Medium Traffic</option>
+                  <option value="High">High Traffic</option>
+                  <option value="Jam">Jam Traffic</option>
+                </select>
+              </div>
+              <div id="riderRecList" class="rec-list"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Assignment History</h2>
+                <p class="card-sub">System recommendations versus manual overrides</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="assignmentHistoryTable">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Order</th>
+                    <th>Rider</th>
+                    <th>Distance</th>
+                    <th>Score</th>
+                    <th>Type</th>
+                    <th>By / Reason</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. ML ENGINE -->
+        <section class="view" id="view-ml">
+          <div class="info-banner" id="mlLeakageBanner">
+            <strong>Chronological Pipeline:</strong> Loading dataset metadata…
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Model Comparison (Held-Out Test Set)</h2>
+                <p class="card-sub">Actual test results evaluated on identical future orders</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="modelComparisonTable">
+                <thead>
+                  <tr>
+                    <th>Model</th>
+                    <th>MAE (min)</th>
+                    <th>RMSE (min)</th>
+                    <th>R² Score</th>
+                    <th>MAPE (%)</th>
+                    <th>Train / Test</th>
+                    <th>Fit Time</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Interactive What-If Predictor -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>What-If ETA & Delay Predictor</h2>
+                <p class="card-sub">Live inference with 80% interval and TreeSHAP factor contributions</p>
+              </div>
+            </div>
+            <div class="whatif-grid">
+              <form id="whatIfForm" class="form-grid">
+                <label>Distance (km)
+                  <input type="number" step="0.5" min="0.5" max="30" id="wiDistance" value="7.2" />
+                </label>
+                <label>Weather
+                  <select id="wiWeather">
+                    <option>Sunny</option><option>Cloudy</option><option>Windy</option>
+                    <option>Fog</option><option selected>Stormy</option><option>Sandstorms</option>
+                  </select>
+                </label>
+                <label>Traffic Density
+                  <select id="wiTraffic">
+                    <option>Low</option><option>Medium</option><option>High</option><option selected>Jam</option>
+                  </select>
+                </label>
+                <label>Promised ETA (min)
+                  <input type="number" min="10" max="90" id="wiPromised" value="32" />
+                </label>
+                <label>Prep Time (min)
+                  <input type="number" min="2" max="40" id="wiPrep" value="10" />
+                </label>
+                <label>Batched Deliveries
+                  <select id="wiMulti">
+                    <option value="0">0 (Dedicated)</option><option value="1" selected>1 extra</option>
+                    <option value="2">2 extra</option><option value="3">3 extra</option>
+                  </select>
+                </label>
+                <label>Rider Rating
+                  <input type="number" step="0.1" min="2.5" max="5.0" id="wiRating" value="4.2" />
+                </label>
+                <label>Vehicle Type
+                  <select id="wiVehicle">
+                    <option value="motorcycle" selected>Motorcycle</option>
+                    <option value="scooter">Scooter</option>
+                    <option value="electric_scooter">Electric Scooter</option>
+                  </select>
+                </label>
+                <label>Order Hour (0-23)
+                  <input type="number" min="0" max="23" id="wiHour" value="20" />
+                </label>
+                <label>Festival Surge
+                  <select id="wiFestival">
+                    <option value="false" selected>No</option><option value="true">Yes</option>
+                  </select>
+                </label>
+                <div class="form-span">
+                  <button type="submit" class="btn btn-primary w-full">Run ETA Prediction</button>
+                </div>
+              </form>
+              <div class="whatif-result" id="whatIfResult">
+                <div class="empty-state">Click <strong>Run ETA Prediction</strong> to run live model inference.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="card">
+              <div class="card-header"><h2>Predicted vs Actual (Test Set)</h2></div>
+              <div class="chart-wrap"><canvas id="chartMlScatter"></canvas></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h2>Error Distribution (min)</h2></div>
+              <div class="chart-wrap"><canvas id="chartMlErrorHist"></canvas></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h2>Global Feature Importance</h2></div>
+              <div class="chart-wrap"><canvas id="chartMlImportance"></canvas></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Segment Error Analysis</h2>
+                <p class="card-sub">MAE and RMSE by traffic, weather, and city tier</p>
+              </div>
+            </div>
+            <div class="grid-3" id="mlSlicesContainer"></div>
+          </div>
+        </section>
+
+        <!-- 6. ANALYTICS -->
+        <section class="view" id="view-analytics">
+          <div class="kpi-grid" id="datasetKpis"></div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header"><h2>Daily Delivery Volume & Avg Time</h2></div>
+              <div class="chart-wrap"><canvas id="chartDailyVolume"></canvas></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h2>Avg Delivery Time by City</h2></div>
+              <div class="chart-wrap"><canvas id="chartByCity"></canvas></div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header"><h2>Traffic Density vs Delivery Time</h2></div>
+              <div class="chart-wrap"><canvas id="chartByTraffic"></canvas></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h2>Weather Conditions vs Delivery Time</h2></div>
+              <div class="chart-wrap"><canvas id="chartByWeather"></canvas></div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header"><h2>Hourly Order Volume & ETA</h2></div>
+              <div class="chart-wrap"><canvas id="chartByHour"></canvas></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h2>Vehicle Type & Festival Impact</h2></div>
+              <div class="chart-wrap"><canvas id="chartByVehicle"></canvas></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. SIMULATOR -->
+        <section class="view" id="view-simulator">
+          <div class="sim-banner">
+            <span class="badge badge-sim">SIMULATION</span>
+            <span>Replays unseen orders from the <strong>Zomato Dataset.csv</strong> test split to validate prediction, delay risk detection, idempotent alerts, and rider assignment. Simulated rows are clearly marked.</span>
+          </div>
+
+          <div class="card">
+            <div class="card-header wrap">
+              <div>
+                <h2>Operations Replay Simulator</h2>
+                <p class="card-sub">Test workflows under different traffic, weather, and capacity scenarios</p>
+              </div>
+              <button class="btn btn-sm btn-outline" id="btnClearSimulated">Clear Replayed Orders</button>
+            </div>
+            <div class="scenario-grid" id="scenarioCards"></div>
+            <div class="sim-controls">
+              <label>Orders to replay
+                <input type="number" id="simOrderCount" min="1" max="15" value="6" />
+              </label>
+              <label class="toggle-inline">
+                <input type="checkbox" id="simAutoApprove" />
+                <span>Auto-approve rider recommendations</span>
+              </label>
+              <button class="btn btn-primary" id="btnRunSimulation">Run Replay Simulation</button>
+            </div>
+          </div>
+
+          <div id="simResultsContainer" style="display:none">
+            <div class="kpi-grid" id="simSummaryKpis"></div>
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Replay Output Log</h2>
+                  <p class="card-sub" id="simDisclaimer"></p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table" id="simEventsTable">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Sim Order</th>
+                      <th>Conditions</th>
+                      <th>Pred ETA</th>
+                      <th>Promised</th>
+                      <th>Hist. Actual</th>
+                      <th>Risk</th>
+                      <th>Recommended Rider</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. INTEGRATIONS & MULTI-RESTAURANT -->
+        <section class="view" id="view-integrations">
+          <div class="grid-2-asym">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Inbound POS Order Webhook Tester</h2>
+                  <p class="card-sub">Authenticated POST to <code>/api/integrations/webhook/order</code></p>
+                </div>
+              </div>
+              <div class="api-key-box" id="selectedApiKeyBox">Select a restaurant to view its API key.</div>
+              <textarea id="webhookPayloadInput" class="code-textarea" rows="10"></textarea>
+              <div class="form-actions">
+                <button class="btn btn-primary" id="btnSendWebhookTest">Send Order Webhook</button>
+              </div>
+              <pre class="code-output" id="webhookTestOutput">// Response will appear here</pre>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Restaurant Tenants & SLA Rules</h2>
+                  <p class="card-sub">Isolated data, custom delay thresholds, and API keys</p>
+                </div>
+                <button class="btn btn-sm btn-primary" id="btnAddRestaurant">+ Add Restaurant</button>
+              </div>
+              <div id="restaurantsManageList" class="rules-list"></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Connected Integrations</h2>
+                  <p class="card-sub">POS sync, outbound webhooks, and notifications</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table" id="integrationsTable">
+                  <thead>
+                    <tr><th>Name</th><th>Type</th><th>Endpoint</th><th>Calls / Fail</th><th>Status</th><th>Test</th></tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Webhook Event Log</h2>
+                  <p class="card-sub">Recent inbound and outbound requests with latency</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table" id="webhookEventsTable">
+                  <thead>
+                    <tr><th>Dir</th><th>Event</th><th>Code</th><th>Latency</th><th>Status</th></tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Order Detail Slide-over Drawer -->
+  <div class="drawer-overlay" id="orderDrawerOverlay">
+    <div class="drawer" id="orderDrawer">
+      <div class="drawer-header">
+        <div>
+          <h2 id="drawerOrderTitle">Order Details</h2>
+          <p class="card-sub" id="drawerOrderSub"></p>
+        </div>
+        <button class="icon-close" id="btnCloseDrawer" aria-label="Close">×</button>
+      </div>
+      <div class="drawer-body" id="drawerOrderBody"></div>
+    </div>
+  </div>
+
+  <!-- Create Order Modal -->
+  <div class="modal-overlay" id="createOrderModal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h2>Create Delivery Order</h2>
+        <button class="icon-close" data-close="createOrderModal" aria-label="Close">×</button>
+      </div>
+      <form id="createOrderForm" class="modal-body">
+        <div class="form-grid">
+          <label>Restaurant
+            <select id="coRestaurant" required></select>
+          </label>
+          <label>Customer Name
+            <input type="text" id="coCustomer" value="Aarav Sharma" required />
+          </label>
+          <label>Distance Offset
+            <select id="coDistancePreset">
+              <option value="0.018">Nearby (~2.5 km)</option>
+              <option value="0.042" selected>Medium (~6.0 km)</option>
+              <option value="0.068">Long (~9.8 km)</option>
+              <option value="0.095">Far (~13.5 km)</option>
+            </select>
+          </label>
+          <label>Order Type
+            <select id="coOrderType"><option>Meal</option><option>Snack</option><option>Drinks</option><option>Buffet</option></select>
+          </label>
+          <label>Weather
+            <select id="coWeather">
+              <option>Sunny</option><option>Cloudy</option><option>Windy</option>
+              <option>Fog</option><option>Stormy</option><option>Sandstorms</option>
+            </select>
+          </label>
+          <label>Traffic Density
+            <select id="coTraffic">
+              <option>Low</option><option selected>Medium</option><option>High</option><option>Jam</option>
+            </select>
+          </label>
+          <label>Promised ETA (min)
+            <input type="number" id="coPromised" value="32" min="10" max="90" />
+          </label>
+          <label>Kitchen Prep Time (min)
+            <input type="number" id="coPrep" value="10" min="2" max="45" />
+          </label>
+          <label>Batched Deliveries
+            <select id="coMulti"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select>
+          </label>
+          <label class="toggle-inline align-end">
+            <input type="checkbox" id="coFestival" />
+            <span>Festival Surge</span>
+          </label>
+          <label class="toggle-inline align-end">
+            <input type="checkbox" id="coAutoAssign" />
+            <span>Auto-assign best rider</span>
+          </label>
+        </div>
+
+        <div class="eta-preview-box" id="coEtaPreview">
+          <span>Adjust fields to preview ML ETA prediction…</span>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close="createOrderModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Order</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2>Sign In</h2>
+        <button class="icon-close" data-close="authModal" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="card-sub" style="margin-bottom:10px">Role-based access with restaurant tenant isolation:</p>
+        <div class="demo-creds">
+          <button type="button" class="btn btn-sm btn-outline w-full" data-demo-login="admin@deliveriq.ai|admin123">Admin (All Restaurants)</button>
+          <button type="button" class="btn btn-sm btn-outline w-full" data-demo-login="manager@pizzahub.in|manager123">Manager — Pizza Hub Mumbai</button>
+          <button type="button" class="btn btn-sm btn-outline w-full" data-demo-login="manager@spiceroute.in|manager123">Manager — Spice Route Bengaluru</button>
+        </div>
+        <form id="loginForm" style="margin-top:14px;display:grid;gap:10px">
+          <label>Email <input type="email" id="loginEmail" required placeholder="admin@deliveriq.ai" /></label>
+          <label>Password <input type="password" id="loginPassword" required placeholder="••••••••" /></label>
+          <button type="submit" class="btn btn-primary w-full">Sign In</button>
+        </form>
+        <button type="button" class="btn btn-ghost w-full" id="btnLogout" style="display:none;margin-top:8px">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generic Modal -->
+  <div class="modal-overlay" id="genericModal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2 id="genericModalTitle">Add Item</h2>
+        <button class="icon-close" data-close="genericModal" aria-label="Close">×</button>
+      </div>
+      <form id="genericModalForm" class="modal-body"></form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/charts.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

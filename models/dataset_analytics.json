@@ -1,0 +1,498 @@
+{
+  "total_clean_rows": 45584,
+  "avg_delivery_time_min": 26.29,
+  "median_delivery_time_min": 26.0,
+  "p90_delivery_time_min": 40.0,
+  "avg_distance_km": 9.74,
+  "unique_cities": 22,
+  "unique_riders": 1320,
+  "date_min": "2022-02-11",
+  "date_max": "2022-04-06",
+  "daily_volume": [
+    {
+      "date": "2022-02-11",
+      "orders": 970,
+      "avg_time_min": 23.42
+    },
+    {
+      "date": "2022-02-12",
+      "orders": 864,
+      "avg_time_min": 30.06
+    },
+    {
+      "date": "2022-02-13",
+      "orders": 957,
+      "avg_time_min": 23.36
+    },
+    {
+      "date": "2022-02-14",
+      "orders": 851,
+      "avg_time_min": 30.06
+    },
+    {
+      "date": "2022-02-15",
+      "orders": 945,
+      "avg_time_min": 23.29
+    },
+    {
+      "date": "2022-02-16",
+      "orders": 861,
+      "avg_time_min": 30.3
+    },
+    {
+      "date": "2022-02-17",
+      "orders": 939,
+      "avg_time_min": 23.5
+    },
+    {
+      "date": "2022-02-18",
+      "orders": 855,
+      "avg_time_min": 29.67
+    },
+    {
+      "date": "2022-03-01",
+      "orders": 1140,
+      "avg_time_min": 23.23
+    },
+    {
+      "date": "2022-03-02",
+      "orders": 1012,
+      "avg_time_min": 29.51
+    },
+    {
+      "date": "2022-03-03",
+      "orders": 1150,
+      "avg_time_min": 23.05
+    },
+    {
+      "date": "2022-03-04",
+      "orders": 980,
+      "avg_time_min": 29.57
+    },
+    {
+      "date": "2022-03-05",
+      "orders": 1154,
+      "avg_time_min": 23.08
+    },
+    {
+      "date": "2022-03-06",
+      "orders": 986,
+      "avg_time_min": 30.07
+    },
+    {
+      "date": "2022-03-07",
+      "orders": 1153,
+      "avg_time_min": 23.0
+    },
+    {
+      "date": "2022-03-08",
+      "orders": 964,
+      "avg_time_min": 29.86
+    },
+    {
+      "date": "2022-03-09",
+      "orders": 1159,
+      "avg_time_min": 23.41
+    },
+    {
+      "date": "2022-03-10",
+      "orders": 996,
+      "avg_time_min": 30.21
+    },
+    {
+      "date": "2022-03-11",
+      "orders": 1148,
+      "avg_time_min": 23.31
+    },
+    {
+      "date": "2022-03-12",
+      "orders": 964,
+      "avg_time_min": 29.56
+    },
+    {
+      "date": "2022-03-13",
+      "orders": 1169,
+      "avg_time_min": 23.35
+    },
+    {
+      "date": "2022-03-14",
+      "orders": 973,
+      "avg_time_min": 30.18
+    },
+    {
+      "date": "2022-03-15",
+      "orders": 1192,
+      "avg_time_min": 23.41
+    },
+    {
+      "date": "2022-03-16",
+      "orders": 995,
+      "avg_time_min": 29.82
+    },
+    {
+      "date": "2022-03-17",
+      "orders": 1134,
+      "avg_time_min": 23.19
+    },
+    {
+      "date": "2022-03-18",
+      "orders": 968,
+      "avg_time_min": 30.25
+    },
+    {
+      "date": "2022-03-19",
+      "orders": 1148,
+      "avg_time_min": 23.12
+    },
+    {
+      "date": "2022-03-20",
+      "orders": 993,
+      "avg_time_min": 30.13
+    },
+    {
+      "date": "2022-03-21",
+      "orders": 1149,
+      "avg_time_min": 23.62
+    },
+    {
+      "date": "2022-03-23",
+      "orders": 964,
+      "avg_time_min": 30.11
+    },
+    {
+      "date": "2022-03-24",
+      "orders": 1162,
+      "avg_time_min": 22.88
+    },
+    {
+      "date": "2022-03-25",
+      "orders": 974,
+      "avg_time_min": 29.64
+    },
+    {
+      "date": "2022-03-26",
+      "orders": 1165,
+      "avg_time_min": 23.14
+    },
+    {
+      "date": "2022-03-27",
+      "orders": 965,
+      "avg_time_min": 29.58
+    },
+    {
+      "date": "2022-03-28",
+      "orders": 1139,
+      "avg_time_min": 23.41
+    },
+    {
+      "date": "2022-03-29",
+      "orders": 977,
+      "avg_time_min": 30.08
+    },
+    {
+      "date": "2022-03-30",
+      "orders": 1141,
+      "avg_time_min": 23.34
+    },
+    {
+      "date": "2022-03-31",
+      "orders": 967,
+      "avg_time_min": 29.27
+    },
+    {
+      "date": "2022-04-01",
+      "orders": 1133,
+      "avg_time_min": 23.37
+    },
+    {
+      "date": "2022-04-02",
+      "orders": 992,
+      "avg_time_min": 29.72
+    },
+    {
+      "date": "2022-04-03",
+      "orders": 1178,
+      "avg_time_min": 23.07
+    },
+    {
+      "date": "2022-04-04",
+      "orders": 941,
+      "avg_time_min": 29.38
+    },
+    {
+      "date": "2022-04-05",
+      "orders": 1156,
+      "avg_time_min": 23.22
+    },
+    {
+      "date": "2022-04-06",
+      "orders": 961,
+      "avg_time_min": 29.64
+    }
+  ],
+  "by_city": [
+    {
+      "city": "JAP",
+      "orders": 3443,
+      "avg_time_min": 26.69,
+      "median_time_min": 26.0
+    },
+    {
+      "city": "RANCHI",
+      "orders": 3228,
+      "avg_time_min": 26.24,
+      "median_time_min": 25.0
+    },
+    {
+      "city": "BANG",
+      "orders": 3193,
+      "avg_time_min": 26.05,
+      "median_time_min": 25.0
+    },
+    {
+      "city": "SUR",
+      "orders": 3187,
+      "avg_time_min": 26.08,
+      "median_time_min": 25.0
+    },
+    {
+      "city": "HYD",
+      "orders": 3179,
+      "avg_time_min": 26.43,
+      "median_time_min": 26.0
+    },
+    {
+      "city": "MUM",
+      "orders": 3173,
+      "avg_time_min": 26.05,
+      "median_time_min": 25.0
+    },
+    {
+      "city": "MYS",
+      "orders": 3170,
+      "avg_time_min": 26.0,
+      "median_time_min": 25.0
+    },
+    {
+      "city": "COIMB",
+      "orders": 3169,
+      "avg_time_min": 26.29,
+      "median_time_min": 26.0
+    },
+    {
+      "city": "VAD",
+      "orders": 3166,
+      "avg_time_min": 26.3,
+      "median_time_min": 26.0
+    },
+    {
+      "city": "INDO",
+      "orders": 3158,
+      "avg_time_min": 26.12,
+      "median_time_min": 25.5
+    },
+    {
+      "city": "CHEN",
+      "orders": 3144,
+      "avg_time_min": 26.36,
+      "median_time_min": 26.0
+    },
+    {
+      "city": "PUNE",
+      "orders": 3132,
+      "avg_time_min": 26.34,
+      "median_time_min": 25.0
+    },
+    {
+      "city": "AGR",
+      "orders": 763,
+      "avg_time_min": 26.64,
+      "median_time_min": 26.0
+    },
+    {
+      "city": "LUDH",
+      "orders": 758,
+      "avg_time_min": 26.28,
+      "median_time_min": 25.0
+    }
+  ],
+  "by_traffic": [
+    {
+      "traffic": "Low",
+      "orders": 15476,
+      "avg_time_min": 21.27,
+      "late_rate_pct": 4.2
+    },
+    {
+      "traffic": "Medium",
+      "orders": 10945,
+      "avg_time_min": 26.7,
+      "late_rate_pct": 16.7
+    },
+    {
+      "traffic": "High",
+      "orders": 4423,
+      "avg_time_min": 27.24,
+      "late_rate_pct": 13.2
+    },
+    {
+      "traffic": "Jam",
+      "orders": 14139,
+      "avg_time_min": 31.18,
+      "late_rate_pct": 34.2
+    }
+  ],
+  "by_weather": [
+    {
+      "weather": "Cloudy",
+      "orders": 7533,
+      "avg_time_min": 28.92
+    },
+    {
+      "weather": "Fog",
+      "orders": 7653,
+      "avg_time_min": 28.91
+    },
+    {
+      "weather": "Windy",
+      "orders": 7422,
+      "avg_time_min": 26.12
+    },
+    {
+      "weather": "Sandstorms",
+      "orders": 7494,
+      "avg_time_min": 25.88
+    },
+    {
+      "weather": "Stormy",
+      "orders": 7584,
+      "avg_time_min": 25.87
+    },
+    {
+      "weather": "Sunny",
+      "orders": 7282,
+      "avg_time_min": 21.86
+    }
+  ],
+  "by_hour": [
+    {
+      "hour": 0,
+      "orders": 451,
+      "avg_time_min": 22.41
+    },
+    {
+      "hour": 8,
+      "orders": 1898,
+      "avg_time_min": 19.56
+    },
+    {
+      "hour": 9,
+      "orders": 2042,
+      "avg_time_min": 19.5
+    },
+    {
+      "hour": 10,
+      "orders": 2060,
+      "avg_time_min": 19.49
+    },
+    {
+      "hour": 11,
+      "orders": 2027,
+      "avg_time_min": 26.42
+    },
+    {
+      "hour": 12,
+      "orders": 930,
+      "avg_time_min": 26.89
+    },
+    {
+      "hour": 13,
+      "orders": 815,
+      "avg_time_min": 27.72
+    },
+    {
+      "hour": 14,
+      "orders": 825,
+      "avg_time_min": 27.52
+    },
+    {
+      "hour": 15,
+      "orders": 907,
+      "avg_time_min": 23.19
+    },
+    {
+      "hour": 16,
+      "orders": 736,
+      "avg_time_min": 22.94
+    },
+    {
+      "hour": 17,
+      "orders": 4434,
+      "avg_time_min": 27.41
+    },
+    {
+      "hour": 18,
+      "orders": 4662,
+      "avg_time_min": 27.26
+    },
+    {
+      "hour": 19,
+      "orders": 4770,
+      "avg_time_min": 30.85
+    },
+    {
+      "hour": 20,
+      "orders": 4713,
+      "avg_time_min": 31.19
+    },
+    {
+      "hour": 21,
+      "orders": 4859,
+      "avg_time_min": 31.13
+    },
+    {
+      "hour": 22,
+      "orders": 4760,
+      "avg_time_min": 23.15
+    },
+    {
+      "hour": 23,
+      "orders": 4695,
+      "avg_time_min": 22.45
+    }
+  ],
+  "by_vehicle": [
+    {
+      "vehicle": "motorcycle",
+      "orders": 26429,
+      "avg_time_min": 27.61
+    },
+    {
+      "vehicle": "scooter",
+      "orders": 15273,
+      "avg_time_min": 24.48
+    },
+    {
+      "vehicle": "electric_scooter",
+      "orders": 3814,
+      "avg_time_min": 24.47
+    },
+    {
+      "vehicle": "bicycle",
+      "orders": 68,
+      "avg_time_min": 26.43
+    }
+  ],
+  "by_festival": [
+    {
+      "festival": "No",
+      "orders": 44688,
+      "avg_time_min": 25.91
+    },
+    {
+      "festival": "Yes",
+      "orders": 896,
+      "avg_time_min": 45.52
+    }
+  ]
+}

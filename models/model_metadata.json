@@ -1,0 +1,7481 @@
+{
+  "generated_at": "2026-12-30T08:26:51.901522+00:00",
+  "dataset_file": "Zomato Dataset.csv",
+  "raw_rows": 45584,
+  "clean_rows": 45584,
+  "dropped_rows": 0,
+  "split_strategy": "Chronological 80/20 split by Order_Date & Time_Orderd (prevents future leakage)",
+  "leakage_note": "Target 'Time_taken (min)' and future information are strictly excluded from features. Historical city/traffic baselines are fit ONLY on the training split.",
+  "active_model_version": "xgboost_v1",
+  "priors": {
+    "global_mean": 26.272300984451697,
+    "city_map": {
+      "AGR": 26.63403067648663,
+      "ALH": 27.009797394327673,
+      "AURG": 26.638237924881096,
+      "BANG": 26.106038795833953,
+      "BHP": 26.781218030504967,
+      "CHEN": 26.304875890281878,
+      "COIMB": 26.1185010280249,
+      "DEH": 26.666375191134787,
+      "GOA": 26.19814268818797,
+      "HYD": 26.37467022956892,
+      "INDO": 25.93170215333706,
+      "JAP": 26.65874279957854,
+      "KNP": 26.346639499590832,
+      "KOC": 26.343198362952887,
+      "KOL": 26.361730582901433,
+      "LUDH": 26.275637557440916,
+      "MUM": 26.02940165419302,
+      "MYS": 25.979707624770285,
+      "PUNE": 26.281240493387305,
+      "RANCHI": 26.117259831471145,
+      "SUR": 26.125793645876442,
+      "VAD": 26.44054726359432
+    },
+    "city_traffic_map": {
+      "AGR__High": 28.13905492297301,
+      "AGR__Jam": 31.532212679051693,
+      "AGR__Low": 21.68837766617232,
+      "AGR__Medium": 26.01937165015649,
+      "AGR__Unknown": 25.580763464064173,
+      "ALH__High": 28.562592833918167,
+      "ALH__Jam": 30.703598184283347,
+      "ALH__Low": 21.82265565945973,
+      "ALH__Medium": 28.032124767350687,
+      "ALH__Unknown": 27.213653375398394,
+      "AURG__High": 26.517301553898257,
+      "AURG__Jam": 31.126658546798392,
+      "AURG__Low": 21.868830492328055,
+      "AURG__Medium": 27.711407505511723,
+      "AURG__Unknown": 27.28186493740091,
+      "BANG__High": 27.894591278104624,
+      "BANG__Jam": 30.29822035602152,
+      "BANG__Low": 21.544239147670883,
+      "BANG__Medium": 26.430240231939724,
+      "BANG__Unknown": 27.38061781691938,
+      "BHP__High": 26.3111343544576,
+      "BHP__Jam": 32.17079465780215,
+      "BHP__Low": 21.82812257806856,
+      "BHP__Medium": 27.12286568528466,
+      "BHP__Unknown": 28.652754096670346,
+      "CHEN__High": 27.852519524535555,
+      "CHEN__Jam": 31.12725755937829,
+      "CHEN__Low": 21.278989579613803,
+      "CHEN__Medium": 26.34528201650781,
+      "CHEN__Unknown": 26.149139636157994,
+      "COIMB__High": 27.422716616379915,
+      "COIMB__Jam": 30.476555878404916,
+      "COIMB__Low": 21.419637026417444,
+      "COIMB__Medium": 26.767589030033168,
+      "COIMB__Unknown": 26.120189067179208,
+      "DEH__High": 27.04653229916877,
+      "DEH__Jam": 31.620347237391645,
+      "DEH__Low": 21.791488778362154,
+      "DEH__Medium": 26.760653865757416,
+      "DEH__Unknown": 26.910916794089857,
+      "GOA__High": 25.572616334424264,
+      "GOA__Jam": 30.761950897637707,
+      "GOA__Low": 21.598344143044542,
+      "GOA__Medium": 27.255974649082557,
+      "GOA__Unknown": 26.883186683221517,
+      "HYD__High": 27.388662060552477,
+      "HYD__Jam": 31.534265328751854,
+      "HYD__Low": 21.358173823747126,
+      "HYD__Medium": 26.387111930987885,
+      "HYD__Unknown": 26.72811749111692,
+      "INDO__High": 27.711759856847834,
+      "INDO__Jam": 30.141424460300716,
+      "INDO__Low": 21.170207688623794,
+      "INDO__Medium": 26.4372040515203,
+      "INDO__Unknown": 26.81635378562238,
+      "JAP__High": 26.832027534102693,
+      "JAP__Jam": 31.2973426925618,
+      "JAP__Low": 21.59152380820956,
+      "JAP__Medium": 27.194290829838167,
+      "JAP__Unknown": 26.351627304164584,
+      "KNP__High": 27.643852499892326,
+      "KNP__Jam": 30.248746205501252,
+      "KNP__Low": 21.58633494696755,
+      "KNP__Medium": 27.626531293491627,
+      "KNP__Unknown": 26.553066295993208,
+      "KOC__High": 28.214363264307476,
+      "KOC__Jam": 30.546765297362377,
+      "KOC__Low": 22.014526192703226,
+      "KOC__Medium": 26.111595321680102,
+      "KOC__Unknown": 26.648614125348374,
+      "KOL__High": 27.404995536299182,
+      "KOL__Jam": 30.207740977460034,
+      "KOL__Low": 21.76111630755296,
+      "KOL__Medium": 26.846938366457852,
+      "KOL__Unknown": 27.52533143648375,
+      "LUDH__High": 25.339437513676405,
+      "LUDH__Jam": 31.043750878142724,
+      "LUDH__Low": 21.642369854489957,
+      "LUDH__Medium": 26.022791672468777,
+      "LUDH__Unknown": 26.370119615166015,
+      "MUM__High": 26.588885730936756,
+      "MUM__Jam": 30.857371640005535,
+      "MUM__Low": 21.504770166958995,
+      "MUM__Medium": 26.586264805556393,
+      "MUM__Unknown": 26.148069535928627,
+      "MYS__High": 26.923286287576715,
+      "MYS__Jam": 30.90683778858444,
+      "MYS__Low": 20.81246228911419,
+      "MYS__Medium": 26.48444921898808,
+      "MYS__Unknown": 25.58203843741796,
+      "PUNE__High": 26.245444574363344,
+      "PUNE__Jam": 30.933011715249663,
+      "PUNE__Low": 21.608875687798214,
+      "PUNE__Medium": 26.705845455833742,
+      "PUNE__Unknown": 27.338632906686293,
+      "RANCHI__High": 27.58337759936352,
+      "RANCHI__Jam": 31.262143119665453,
+      "RANCHI__Low": 20.800403738747864,
+      "RANCHI__Medium": 26.693558444386703,
+      "RANCHI__Unknown": 24.79552976542847,
+      "SUR__High": 26.18241518791188,
+      "SUR__Jam": 30.58134164284311,
+      "SUR__Low": 21.257077497550032,
+      "SUR__Medium": 27.279313875921098,
+      "SUR__Unknown": 24.853252410147626,
+      "VAD__High": 28.109924684869117,
+      "VAD__Jam": 31.402398603009118,
+      "VAD__Low": 21.471938451591516,
+      "VAD__Medium": 26.569881755602545,
+      "VAD__Unknown": 27.30226418922217
+    },
+    "medians": {
+      "rider_age": 30.0,
+      "rider_rating": 4.7,
+      "multiple_deliveries": 1.0,
+      "prep_time_min": 10.0
+    }
+  },
+  "models": [
+    {
+      "model_version": "linear_regression_v1",
+      "model_name": "Linear Regression",
+      "algorithm": "LinearRegression",
+      "artifact_file": "linear_regression_v1.joblib",
+      "mae": 4.788,
+      "rmse": 6.052,
+      "r2": 0.5922,
+      "mape": 21.25,
+      "residual_std": 6.052,
+      "train_rows": 36467,
+      "test_rows": 9117,
+      "training_time_sec": 0.23,
+      "split_strategy": "chronological_80_20",
+      "train_date_range": "2022-02-11 to 2022-03-29",
+      "test_date_range": "2022-03-29 to 2022-04-06",
+      "features": [
+        "distance_km",
+        "rider_age",
+        "rider_rating",
+        "vehicle_condition",
+        "multiple_deliveries",
+        "prep_time_min",
+        "order_hour",
+        "day_of_week",
+        "is_weekend",
+        "is_peak_hour",
+        "hour_sin",
+        "hour_cos",
+        "traffic_severity",
+        "weather_severity",
+        "distance_x_traffic",
+        "distance_x_weather",
+        "distance_x_multiple",
+        "festival_flag",
+        "hist_city_avg_min",
+        "hist_city_traffic_avg_min",
+        "weather",
+        "traffic",
+        "order_type",
+        "vehicle_type",
+        "city_type",
+        "city_code"
+      ],
+      "feature_importance": [
+        {
+          "feature": "order_type",
+          "label": "Order Type",
+          "importance": 0.3422
+        },
+        {
+          "feature": "weather",
+          "label": "Weather Condition",
+          "importance": 0.3051
+        },
+        {
+          "feature": "traffic",
+          "label": "Traffic Density",
+          "importance": 0.1633
+        },
+        {
+          "feature": "city_code",
+          "label": "City",
+          "importance": 0.0859
+        },
+        {
+          "feature": "vehicle_type",
+          "label": "Vehicle Type",
+          "importance": 0.081
+        },
+        {
+          "feature": "city_type",
+          "label": "City Tier",
+          "importance": 0.0213
+        },
+        {
+          "feature": "hist_city_avg_min",
+          "label": "City Historical Baseline",
+          "importance": 0.0011
+        },
+        {
+          "feature": "distance_km",
+          "label": "Delivery Distance (km)",
+          "importance": 0.0
+        },
+        {
+          "feature": "rider_age",
+          "label": "Rider Age",
+          "importance": 0.0
+        },
+        {
+          "feature": "rider_rating",
+          "label": "Rider Rating",
+          "importance": 0.0
+        },
+        {
+          "feature": "hist_city_traffic_avg_min",
+          "label": "City \u00d7 Traffic Baseline",
+          "importance": 0.0
+        },
+        {
+          "feature": "vehicle_condition",
+          "label": "Vehicle Condition",
+          "importance": 0.0
+        },
+        {
+          "feature": "distance_x_weather",
+          "label": "Distance \u00d7 Weather Risk",
+          "importance": 0.0
+        },
+        {
+          "feature": "multiple_deliveries",
+          "label": "Batched Deliveries",
+          "importance": 0.0
+        }
+      ],
+      "slice_metrics": {
+        "traffic": [
+          {
+            "segment": "Low",
+            "count": 3138,
+            "avg_actual_min": 21.39,
+            "avg_pred_min": 21.54,
+            "mae": 4.19,
+            "rmse": 5.14
+          },
+          {
+            "segment": "Jam",
+            "count": 2932,
+            "avg_actual_min": 31.45,
+            "avg_pred_min": 31.25,
+            "mae": 5.26,
+            "rmse": 6.69
+          },
+          {
+            "segment": "Medium",
+            "count": 2053,
+            "avg_actual_min": 26.51,
+            "avg_pred_min": 26.98,
+            "mae": 4.82,
+            "rmse": 5.98
+          },
+          {
+            "segment": "High",
+            "count": 870,
+            "avg_actual_min": 27.01,
+            "avg_pred_min": 27.22,
+            "mae": 4.87,
+            "rmse": 6.34
+          },
+          {
+            "segment": "Unknown",
+            "count": 124,
+            "avg_actual_min": 26.21,
+            "avg_pred_min": 23.67,
+            "mae": 7.66,
+            "rmse": 9.55
+          }
+        ],
+        "weather": [
+          {
+            "segment": "Fog",
+            "count": 1570,
+            "avg_actual_min": 29.07,
+            "avg_pred_min": 28.89,
+            "mae": 5.06,
+            "rmse": 6.25
+          },
+          {
+            "segment": "Windy",
+            "count": 1546,
+            "avg_actual_min": 26.55,
+            "avg_pred_min": 26.69,
+            "mae": 4.55,
+            "rmse": 5.66
+          },
+          {
+            "segment": "Sandstorms",
+            "count": 1493,
+            "avg_actual_min": 26.06,
+            "avg_pred_min": 26.16,
+            "mae": 4.34,
+            "rmse": 5.57
+          },
+          {
+            "segment": "Stormy",
+            "count": 1487,
+            "avg_actual_min": 25.58,
+            "avg_pred_min": 25.89,
+            "mae": 4.1,
+            "rmse": 5.19
+          },
+          {
+            "segment": "Cloudy",
+            "count": 1450,
+            "avg_actual_min": 29.08,
+            "avg_pred_min": 28.82,
+            "mae": 4.95,
+            "rmse": 6.15
+          },
+          {
+            "segment": "Sunny",
+            "count": 1447,
+            "avg_actual_min": 21.75,
+            "avg_pred_min": 22.33,
+            "mae": 5.51,
+            "rmse": 6.98
+          },
+          {
+            "segment": "Unknown",
+            "count": 124,
+            "avg_actual_min": 26.21,
+            "avg_pred_min": 23.67,
+            "mae": 7.66,
+            "rmse": 9.55
+          }
+        ],
+        "city_type": [
+          {
+            "segment": "Metropolitan",
+            "count": 7125,
+            "avg_actual_min": 27.22,
+            "avg_pred_min": 27.26,
+            "mae": 4.78,
+            "rmse": 6.05
+          },
+          {
+            "segment": "Urban",
+            "count": 1954,
+            "avg_actual_min": 22.88,
+            "avg_pred_min": 23.08,
+            "mae": 4.81,
+            "rmse": 6.05
+          },
+          {
+            "segment": "Semi-Urban",
+            "count": 38,
+            "avg_actual_min": 49.24,
+            "avg_pred_min": 49.06,
+            "mae": 5.15,
+            "rmse": 6.37
+          }
+        ]
+      },
+      "pred_vs_actual_sample": [
+        {
+          "actual": 16.0,
+          "predicted": 15.7,
+          "error": -0.3,
+          "traffic": "Low",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 16.0,
+          "predicted": 5.5,
+          "error": -10.5,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 19.5,
+          "error": -7.5,
+          "traffic": "Medium",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 10.0,
+          "predicted": 22.8,
+          "error": 12.8,
+          "traffic": "Jam",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 26.0,
+          "predicted": 26.7,
+          "error": 0.7,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 44.0,
+          "predicted": 30.5,
+          "error": -13.5,
+          "traffic": "Jam",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 17.8,
+          "error": -1.2,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 28.5,
+          "error": 8.5,
+          "traffic": "Medium",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 17.0,
+          "predicted": 15.1,
+          "error": -1.9,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 29.0,
+          "predicted": 24.3,
+          "error": -4.7,
+          "traffic": "Low",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 33.0,
+          "predicted": 26.9,
+          "error": -6.1,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 11.0,
+          "predicted": 18.1,
+          "error": 7.1,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 23.0,
+          "error": 8.0,
+          "traffic": "High",
+          "weather": "Windy"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 21.2,
+          "error": 2.2,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 22.0,
+          "predicted": 18.2,
+          "error": -3.8,
+          "traffic": "Jam",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 20.4,
+          "error": -6.6,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 13.0,
+          "predicted": 13.7,
+          "error": 0.7,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 29.0,
+          "predicted": 21.3,
+          "error": -7.7,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 17.0,
+          "predicted": 17.3,
+          "error": 0.3,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 34.0,
+          "predicted": 25.9,
+          "error": -8.1,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 17.0,
+          "predicted": 23.2,
+          "error": 6.2,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 20.3,
+          "error": -7.7,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 16.0,
+          "predicted": 21.1,
+          "error": 5.1,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 22.0,
+          "predicted": 20.9,
+          "error": -1.1,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 11.0,
+          "predicted": 19.5,
+          "error": 8.5,
+          "traffic": "Medium",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 39.0,
+          "predicted": 28.2,
+          "error": -10.8,
+          "traffic": "Medium",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 22.0,
+          "error": -5.0,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 30.0,
+          "predicted": 30.9,
+          "error": 0.9,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 26.9,
+          "error": -0.1,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 32.0,
+          "predicted": 33.3,
+          "error": 1.3,
+          "traffic": "Medium",
+          "weather": "Fog"
+        },
+        {
+          "actual": 40.0,
+          "predicted": 36.1,
+          "error": -3.9,
+          "traffic": "Medium",
+          "weather": "Fog"
+        },
+        {
+          "actual": 35.0,
+          "predicted": 29.9,
+          "error": -5.1,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 18.0,
+          "predicted": 7.5,
+          "error": -10.5,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 17.3,
+          "error": -1.7,
+          "traffic": "Low",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 11.0,
+          "predicted": 22.4,
+          "error": 11.4,
+          "traffic": "Medium",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 37.0,
+          "predicted": 30.4,
+          "error": -6.6,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 21.9,
+          "error": 1.9,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 49.0,
+          "predicted": 47.6,
+          "error": -1.4,
+          "traffic": "Jam",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 24.0,
+          "predicted": 21.7,
+          "error": -2.3,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 24.4,
+          "error": 3.4,
+          "traffic": "High",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 20.6,
+          "error": 0.6,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 33.0,
+          "predicted": 32.4,
+          "error": -0.6,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 18.4,
+          "error": 3.4,
+          "traffic": "Unknown",
+          "weather": "Unknown"
+        },
+        {
+          "actual": 48.0,
+          "predicted": 38.3,
+          "error": -9.7,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 23.0,
+          "predicted": 28.0,
+          "error": 5.0,
+          "traffic": "High",
+          "weather": "Fog"
+        },
+        {
+          "actual": 22.0,
+          "predicted": 23.6,
+          "error": 1.6,
+          "traffic": "High",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 22.0,
+          "predicted": 27.8,
+          "error": 5.8,
+          "traffic": "Jam",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 12.0,
+          "predicted": 19.8,
+          "error": 7.8,
+          "traffic": "Medium",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 39.0,
+          "predicted": 30.6,
+          "error": -8.4,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 26.0,
+          "predicted": 19.7,
+          "error": -6.3,
+          "traffic": "Low",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 34.0,
+          "predicted": 31.9,
+          "error": -2.1,
+          "traffic": "Medium",
+          "weather": "Fog"
+        },
+        {
+          "actual": 36.0,
+          "predicted": 36.2,
+          "error": 0.2,
+          "traffic": "Medium",
+          "weather": "Windy"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 16.2,
+          "error": -3.8,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 23.0,
+          "predicted": 26.4,
+          "error": 3.4,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 22.5,
+          "error": 7.5,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 18.0,
+          "predicted": 21.4,
+          "error": 3.4,
+          "traffic": "Medium",
+          "weather": "Fog"
+        },
+        {
+          "actual": 17.0,
+          "predicted": 20.7,
+          "error": 3.7,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 10.0,
+          "predicted": 10.9,
+          "error": 0.9,
+          "traffic": "Low",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 18.0,
+          "predicted": 18.7,
+          "error": 0.7,
+          "traffic": "Low",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 22.4,
+          "error": 7.4,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 22.0,
+          "predicted": 9.7,
+          "error": -12.3,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 28.7,
+          "error": 0.7,
+          "traffic": "High",
+          "weather": "Fog"
+        },
+        {
+          "actual": 41.0,
+          "predicted": 35.4,
+          "error": -5.6,
+          "traffic": "Medium",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 25.0,
+          "error": 5.0,
+          "traffic": "Medium",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 22.0,
+          "predicted": 21.9,
+          "error": -0.1,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 16.0,
+          "predicted": 25.6,
+          "error": 9.6,
+          "traffic": "Jam",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 16.0,
+          "predicted": 25.2,
+          "error": 9.2,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 26.0,
+          "predicted": 23.5,
+          "error": -2.5,
+          "traffic": "High",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 32.5,
+          "error": 5.5,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 27.1,
+          "error": 12.1,
+          "traffic": "Medium",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 29.4,
+          "error": 8.4,
+          "traffic": "Jam",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 53.0,
+          "predicted": 47.9,
+          "error": -5.1,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 17.0,
+          "predicted": 23.1,
+          "error": 6.1,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 24.2,
+          "error": -3.8,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 30.0,
+          "predicted": 32.7,
+          "error": 2.7,
+          "traffic": "High",
+          "weather": "Fog"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 21.1,
+          "error": 0.1,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 15.9,
+          "error": 0.9,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 16.0,
+          "predicted": 22.7,
+          "error": 6.7,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 23.0,
+          "predicted": 23.9,
+          "error": 0.9,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 17.0,
+          "predicted": 26.5,
+          "error": 9.5,
+          "traffic": "Medium",
+          "weather": "Fog"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 18.8,
+          "error": -0.2,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 26.0,
+          "predicted": 24.1,
+          "error": -1.9,
+          "traffic": "Medium",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 32.0,
+          "predicted": 31.9,
+          "error": -0.1,
+          "traffic": "Medium",
+          "weather": "Fog"
+        },
+        {
+          "actual": 34.0,
+          "predicted": 28.1,
+          "error": -5.9,
+          "traffic": "Jam",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 10.0,
+          "predicted": 20.7,
+          "error": 10.7,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 28.9,
+          "error": 7.9,
+          "traffic": "High",
+          "weather": "Fog"
+        },
+        {
+          "actual": 42.0,
+          "predicted": 39.1,
+          "error": -2.9,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 41.0,
+          "predicted": 44.4,
+          "error": 3.4,
+          "traffic": "Jam",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 26.3,
+          "error": -0.7,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 30.0,
+          "predicted": 21.9,
+          "error": -8.1,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 13.0,
+          "predicted": 11.6,
+          "error": -1.4,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 24.8,
+          "error": 9.8,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 11.0,
+          "predicted": 13.6,
+          "error": 2.6,
+          "traffic": "Medium",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 27.0,
+          "error": 7.0,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 29.0,
+          "predicted": 20.0,
+          "error": -9.0,
+          "traffic": "Low",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 20.1,
+          "error": -7.9,
+          "traffic": "High",
+          "weather": "Windy"
+        },
+        {
+          "actual": 25.0,
+          "predicted": 19.8,
+          "error": -5.2,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 36.0,
+          "predicted": 37.0,
+          "error": 1.0,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 22.5,
+          "error": 2.5,
+          "traffic": "Jam",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 30.0,
+          "predicted": 33.9,
+          "error": 3.9,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 44.0,
+          "predicted": 47.7,
+          "error": 3.7,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 36.0,
+          "predicted": 36.4,
+          "error": 0.4,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 13.0,
+          "predicted": 19.7,
+          "error": 6.7,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 24.5,
+          "error": 9.5,
+          "traffic": "High",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 25.0,
+          "predicted": 24.9,
+          "error": -0.1,
+          "traffic": "Medium",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 19.0,
+          "error": -1.0,
+          "traffic": "Medium",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 20.5,
+          "error": -0.5,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 13.0,
+          "predicted": 14.5,
+          "error": 1.5,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 25.0,
+          "predicted": 17.2,
+          "error": -7.8,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 26.6,
+          "error": 5.6,
+          "traffic": "Low",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 26.0,
+          "predicted": 27.0,
+          "error": 1.0,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 46.0,
+          "predicted": 35.0,
+          "error": -11.0,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 45.0,
+          "predicted": 48.0,
+          "error": 3.0,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 13.3,
+          "error": -7.7,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 37.0,
+          "predicted": 34.2,
+          "error": -2.8,
+          "traffic": "Jam",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 23.0,
+          "error": 3.0,
+          "traffic": "Medium",
+          "weather": "Windy"
+        },
+        {
+          "actual": 18.0,
+          "predicted": 16.0,
+          "error": -2.0,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 24.0,
+          "predicted": 27.9,
+          "error": 3.9,
+          "traffic": "Medium",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 36.0,
+          "predicted": 30.8,
+          "error": -5.2,
+          "traffic": "Jam",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 41.0,
+          "predicted": 32.3,
+          "error": -8.7,
+          "traffic": "Jam",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 35.0,
+          "predicted": 33.4,
+          "error": -1.6,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 33.0,
+          "predicted": 38.1,
+          "error": 5.1,
+          "traffic": "High",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 27.7,
+          "error": -0.3,
+          "traffic": "High",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 36.0,
+          "predicted": 34.0,
+          "error": -2.0,
+          "traffic": "Medium",
+          "weather": "Fog"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 23.5,
+          "error": 3.5,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 16.0,
+          "predicted": 23.7,
+          "error": 7.7,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 22.8,
+          "error": -5.2,
+          "traffic": "Unknown",
+          "weather": "Unknown"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 9.6,
+          "error": -5.4,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 29.0,
+          "predicted": 37.8,
+          "error": 8.8,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 17.0,
+          "predicted": 18.2,
+          "error": 1.2,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 24.0,
+          "predicted": 27.6,
+          "error": 3.6,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 26.0,
+          "predicted": 20.2,
+          "error": -5.8,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 26.2,
+          "error": -0.8,
+          "traffic": "Jam",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 29.0,
+          "predicted": 29.2,
+          "error": 0.2,
+          "traffic": "Medium",
+          "weather": "Windy"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 26.4,
+          "error": 5.4,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 21.2,
+          "error": 0.2,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 10.0,
+          "predicted": 15.2,
+          "error": 5.2,
+          "traffic": "Jam",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 25.0,
+          "predicted": 25.4,
+          "error": 0.4,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 45.0,
+          "predicted": 30.3,
+          "error": -14.7,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 30.0,
+          "predicted": 29.5,
+          "error": -0.5,
+          "traffic": "Jam",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 18.0,
+          "predicted": 8.6,
+          "error": -9.4,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 34.0,
+          "predicted": 31.1,
+          "error": -2.9,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 14.0,
+          "predicted": 18.6,
+          "error": 4.6,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 43.0,
+          "predicted": 33.1,
+          "error": -9.9,
+          "traffic": "Medium",
+          "weather": "Fog"
+        },
+        {
+          "actual": 25.0,
+          "predicted": 34.5,
+          "error": 9.5,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 16.7,
+          "error": 1.7,
+          "traffic": "Low",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 24.1,
+          "error": -3.9,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 49.0,
+          "predicted": 31.2,
+          "error": -17.8,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 12.0,
+          "predicted": 20.8,
+          "error": 8.8,
+          "traffic": "Medium",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 22.2,
+          "error": 7.2,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 19.6,
+          "error": 4.6,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 27.8,
+          "error": 7.8,
+          "traffic": "Jam",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 27.8,
+          "error": 0.8,
+          "traffic": "Jam",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 24.0,
+          "predicted": 23.6,
+          "error": -0.4,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 23.0,
+          "predicted": 19.2,
+          "error": -3.8,
+          "traffic": "Medium",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 29.0,
+          "predicted": 21.6,
+          "error": -7.4,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 30.0,
+          "predicted": 34.9,
+          "error": 4.9,
+          "traffic": "Jam",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 23.6,
+          "error": -3.4,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 22.6,
+          "error": 3.6,
+          "traffic": "Medium",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 32.0,
+          "predicted": 35.0,
+          "error": 3.0,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 40.0,
+          "predicted": 28.7,
+          "error": -11.3,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 37.0,
+          "predicted": 31.0,
+          "error": -6.0,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 16.0,
+          "predicted": 20.7,
+          "error": 4.7,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 21.3,
+          "error": 2.3,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 25.0,
+          "predicted": 25.0,
+          "error": 0.0,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 12.0,
+          "predicted": 31.6,
+          "error": 19.6,
+          "traffic": "Jam",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 44.0,
+          "predicted": 37.9,
+          "error": -6.1,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 30.0,
+          "predicted": 31.2,
+          "error": 1.2,
+          "traffic": "Jam",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 25.7,
+          "error": -1.3,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 23.6,
+          "error": 2.6,
+          "traffic": "Unknown",
+          "weather": "Unknown"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 25.4,
+          "error": 4.4,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 20.8,
+          "error": 0.8,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 26.0,
+          "predicted": 20.7,
+          "error": -5.3,
+          "traffic": "Medium",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 26.2,
+          "error": 6.2,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 26.1,
+          "error": 6.1,
+          "traffic": "Jam",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 22.0,
+          "predicted": 28.4,
+          "error": 6.4,
+          "traffic": "Medium",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 21.3,
+          "error": -6.7,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 28.2,
+          "error": 1.2,
+          "traffic": "Medium",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 24.3,
+          "error": 5.3,
+          "traffic": "Medium",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 19.0,
+          "error": 4.0,
+          "traffic": "Low",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 19.0,
+          "error": 0.0,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 26.0,
+          "predicted": 24.5,
+          "error": -1.5,
+          "traffic": "Medium",
+          "weather": "Fog"
+        },
+        {
+          "actual": 51.0,
+          "predicted": 24.1,
+          "error": -26.9,
+          "traffic": "High",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 35.0,
+          "predicted": 29.2,
+          "error": -5.8,
+          "traffic": "Medium",
+          "weather": "Windy"
+        },
+        {
+          "actual": 40.0,
+          "predicted": 35.3,
+          "error": -4.7,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 18.0,
+          "predicted": 21.9,
+          "error": 3.9,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 17.0,
+          "predicted": 27.2,
+          "error": 10.2,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 18.0,
+          "predicted": 13.6,
+          "error": -4.4,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 25.0,
+          "predicted": 30.9,
+          "error": 5.9,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 22.0,
+          "predicted": 31.1,
+          "error": 9.1,
+          "traffic": "Jam",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 35.0,
+          "predicted": 38.2,
+          "error": 3.2,
+          "traffic": "Medium",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 22.0,
+          "predicted": 22.7,
+          "error": 0.7,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 23.0,
+          "predicted": 30.1,
+          "error": 7.1,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 38.0,
+          "predicted": 36.8,
+          "error": -1.2,
+          "traffic": "Jam",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 17.0,
+          "predicted": 27.8,
+          "error": 10.8,
+          "traffic": "Jam",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 33.0,
+          "predicted": 26.7,
+          "error": -6.3,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 15.7,
+          "error": -3.3,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 47.0,
+          "predicted": 32.5,
+          "error": -14.5,
+          "traffic": "High",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 32.0,
+          "predicted": 40.4,
+          "error": 8.4,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 26.0,
+          "predicted": 25.4,
+          "error": -0.6,
+          "traffic": "Medium",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 18.0,
+          "predicted": 26.6,
+          "error": 8.6,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 24.8,
+          "error": -3.2,
+          "traffic": "Medium",
+          "weather": "Windy"
+        },
+        {
+          "actual": 23.0,
+          "predicted": 25.7,
+          "error": 2.7,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 23.3,
+          "error": 4.3,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 49.0,
+          "predicted": 35.6,
+          "error": -13.4,
+          "traffic": "Jam",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 24.0,
+          "predicted": 21.7,
+          "error": -2.3,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 10.0,
+          "predicted": 18.3,
+          "error": 8.3,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 25.9,
+          "error": -2.1,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 49.0,
+          "predicted": 35.8,
+          "error": -13.2,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 13.0,
+          "predicted": 22.4,
+          "error": 9.4,
+          "traffic": "Medium",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 24.5,
+          "error": -3.5,
+          "traffic": "High",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 14.0,
+          "predicted": 11.5,
+          "error": -2.5,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 43.0,
+          "predicted": 40.7,
+          "error": -2.3,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 16.0,
+          "predicted": 24.3,
+          "error": 8.3,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 25.5,
+          "error": 6.5,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 10.6,
+          "error": -9.4,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 32.0,
+          "predicted": 36.5,
+          "error": 4.5,
+          "traffic": "High",
+          "weather": "Fog"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 21.5,
+          "error": 0.5,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 36.0,
+          "predicted": 29.2,
+          "error": -6.8,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 26.6,
+          "error": -1.4,
+          "traffic": "Low",
+          "weather": "Windy"
+        }
+      ],
+      "error_histogram": [
+        {
+          "bucket": "-25 to -15",
+          "count": 100
+        },
+        {
+          "bucket": "-15 to -10",
+          "count": 382
+        },
+        {
+          "bucket": "-10 to -6",
+          "count": 915
+        },
+        {
+          "bucket": "-6 to -3",
+          "count": 1259
+        },
+        {
+          "bucket": "-3 to 0",
+          "count": 1667
+        },
+        {
+          "bucket": "0 to 3",
+          "count": 1840
+        },
+        {
+          "bucket": "3 to 6",
+          "count": 1519
+        },
+        {
+          "bucket": "6 to 10",
+          "count": 1075
+        },
+        {
+          "bucket": "10 to 15",
+          "count": 327
+        },
+        {
+          "bucket": "15 to 25",
+          "count": 33
+        }
+      ],
+      "is_active": false,
+      "trained_at": "2026-12-30T08:26:36.780104+00:00"
+    },
+    {
+      "model_version": "decision_tree_v1",
+      "model_name": "Decision Tree Regressor",
+      "algorithm": "DecisionTreeRegressor",
+      "artifact_file": "decision_tree_v1.joblib",
+      "mae": 3.357,
+      "rmse": 4.24,
+      "r2": 0.7998,
+      "mape": 14.48,
+      "residual_std": 4.24,
+      "train_rows": 36467,
+      "test_rows": 9117,
+      "training_time_sec": 0.86,
+      "split_strategy": "chronological_80_20",
+      "train_date_range": "2022-02-11 to 2022-03-29",
+      "test_date_range": "2022-03-29 to 2022-04-06",
+      "features": [
+        "distance_km",
+        "rider_age",
+        "rider_rating",
+        "vehicle_condition",
+        "multiple_deliveries",
+        "prep_time_min",
+        "order_hour",
+        "day_of_week",
+        "is_weekend",
+        "is_peak_hour",
+        "hour_sin",
+        "hour_cos",
+        "traffic_severity",
+        "weather_severity",
+        "distance_x_traffic",
+        "distance_x_weather",
+        "distance_x_multiple",
+        "festival_flag",
+        "hist_city_avg_min",
+        "hist_city_traffic_avg_min",
+        "weather",
+        "traffic",
+        "order_type",
+        "vehicle_type",
+        "city_type",
+        "city_code"
+      ],
+      "feature_importance": [
+        {
+          "feature": "distance_x_traffic",
+          "label": "Distance \u00d7 Traffic Load",
+          "importance": 0.2786
+        },
+        {
+          "feature": "rider_rating",
+          "label": "Rider Rating",
+          "importance": 0.175
+        },
+        {
+          "feature": "weather",
+          "label": "Weather Condition",
+          "importance": 0.1601
+        },
+        {
+          "feature": "vehicle_condition",
+          "label": "Vehicle Condition",
+          "importance": 0.1141
+        },
+        {
+          "feature": "rider_age",
+          "label": "Rider Age",
+          "importance": 0.1036
+        },
+        {
+          "feature": "distance_x_weather",
+          "label": "Distance \u00d7 Weather Risk",
+          "importance": 0.055
+        },
+        {
+          "feature": "traffic",
+          "label": "Traffic Density",
+          "importance": 0.0509
+        },
+        {
+          "feature": "distance_km",
+          "label": "Delivery Distance (km)",
+          "importance": 0.0177
+        },
+        {
+          "feature": "multiple_deliveries",
+          "label": "Batched Deliveries",
+          "importance": 0.0137
+        },
+        {
+          "feature": "distance_x_multiple",
+          "label": "Distance \u00d7 Multi-Drop",
+          "importance": 0.007
+        },
+        {
+          "feature": "festival_flag",
+          "label": "Festival Surge",
+          "importance": 0.007
+        },
+        {
+          "feature": "hist_city_traffic_avg_min",
+          "label": "City \u00d7 Traffic Baseline",
+          "importance": 0.0054
+        },
+        {
+          "feature": "city_type",
+          "label": "City Tier",
+          "importance": 0.0033
+        },
+        {
+          "feature": "is_peak_hour",
+          "label": "Peak Hour (Lunch/Dinner)",
+          "importance": 0.0027
+        }
+      ],
+      "slice_metrics": {
+        "traffic": [
+          {
+            "segment": "Low",
+            "count": 3138,
+            "avg_actual_min": 21.39,
+            "avg_pred_min": 21.44,
+            "mae": 2.77,
+            "rmse": 3.44
+          },
+          {
+            "segment": "Jam",
+            "count": 2932,
+            "avg_actual_min": 31.45,
+            "avg_pred_min": 31.41,
+            "mae": 3.74,
+            "rmse": 4.6
+          },
+          {
+            "segment": "Medium",
+            "count": 2053,
+            "avg_actual_min": 26.51,
+            "avg_pred_min": 26.83,
+            "mae": 3.32,
+            "rmse": 4.18
+          },
+          {
+            "segment": "High",
+            "count": 870,
+            "avg_actual_min": 27.01,
+            "avg_pred_min": 26.9,
+            "mae": 3.84,
+            "rmse": 4.91
+          },
+          {
+            "segment": "Unknown",
+            "count": 124,
+            "avg_actual_min": 26.21,
+            "avg_pred_min": 26.32,
+            "mae": 6.49,
+            "rmse": 7.93
+          }
+        ],
+        "weather": [
+          {
+            "segment": "Fog",
+            "count": 1570,
+            "avg_actual_min": 29.07,
+            "avg_pred_min": 29.2,
+            "mae": 3.01,
+            "rmse": 3.8
+          },
+          {
+            "segment": "Windy",
+            "count": 1546,
+            "avg_actual_min": 26.55,
+            "avg_pred_min": 26.52,
+            "mae": 3.57,
+            "rmse": 4.46
+          },
+          {
+            "segment": "Sandstorms",
+            "count": 1493,
+            "avg_actual_min": 26.06,
+            "avg_pred_min": 25.95,
+            "mae": 3.5,
+            "rmse": 4.41
+          },
+          {
+            "segment": "Stormy",
+            "count": 1487,
+            "avg_actual_min": 25.58,
+            "avg_pred_min": 25.52,
+            "mae": 3.4,
+            "rmse": 4.23
+          },
+          {
+            "segment": "Cloudy",
+            "count": 1450,
+            "avg_actual_min": 29.08,
+            "avg_pred_min": 29.22,
+            "mae": 3.02,
+            "rmse": 3.8
+          },
+          {
+            "segment": "Sunny",
+            "count": 1447,
+            "avg_actual_min": 21.75,
+            "avg_pred_min": 22.09,
+            "mae": 3.39,
+            "rmse": 4.25
+          },
+          {
+            "segment": "Unknown",
+            "count": 124,
+            "avg_actual_min": 26.21,
+            "avg_pred_min": 26.32,
+            "mae": 6.49,
+            "rmse": 7.93
+          }
+        ],
+        "city_type": [
+          {
+            "segment": "Metropolitan",
+            "count": 7125,
+            "avg_actual_min": 27.22,
+            "avg_pred_min": 27.23,
+            "mae": 3.34,
+            "rmse": 4.21
+          },
+          {
+            "segment": "Urban",
+            "count": 1954,
+            "avg_actual_min": 22.88,
+            "avg_pred_min": 23.3,
+            "mae": 3.35,
+            "rmse": 4.25
+          },
+          {
+            "segment": "Semi-Urban",
+            "count": 38,
+            "avg_actual_min": 49.24,
+            "avg_pred_min": 42.61,
+            "mae": 6.7,
+            "rmse": 7.78
+          }
+        ]
+      },
+      "pred_vs_actual_sample": [
+        {
+          "actual": 16.0,
+          "predicted": 15.1,
+          "error": -0.9,
+          "traffic": "Low",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 16.0,
+          "predicted": 19.1,
+          "error": 3.1,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 24.6,
+          "error": -2.4,
+          "traffic": "Medium",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 10.0,
+          "predicted": 20.4,
+          "error": 10.4,
+          "traffic": "Jam",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 26.0,
+          "predicted": 24.2,
+          "error": -1.8,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 44.0,
+          "predicted": 40.1,
+          "error": -3.9,
+          "traffic": "Jam",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 14.1,
+          "error": -4.9,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 29.4,
+          "error": 9.4,
+          "traffic": "Medium",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 17.0,
+          "predicted": 14.4,
+          "error": -2.6,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 29.0,
+          "predicted": 23.2,
+          "error": -5.8,
+          "traffic": "Low",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 33.0,
+          "predicted": 36.4,
+          "error": 3.4,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 11.0,
+          "predicted": 14.5,
+          "error": 3.5,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 21.8,
+          "error": 6.8,
+          "traffic": "High",
+          "weather": "Windy"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 19.3,
+          "error": 0.3,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 22.0,
+          "predicted": 21.2,
+          "error": -0.8,
+          "traffic": "Jam",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 20.4,
+          "error": -6.6,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 13.0,
+          "predicted": 13.9,
+          "error": 0.9,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 29.0,
+          "predicted": 21.4,
+          "error": -7.6,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 17.0,
+          "predicted": 14.1,
+          "error": -2.9,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 34.0,
+          "predicted": 24.5,
+          "error": -9.5,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 17.0,
+          "predicted": 17.0,
+          "error": 0.0,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 24.8,
+          "error": -3.2,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 16.0,
+          "predicted": 19.6,
+          "error": 3.6,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 22.0,
+          "predicted": 25.3,
+          "error": 3.3,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 11.0,
+          "predicted": 15.7,
+          "error": 4.7,
+          "traffic": "Medium",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 39.0,
+          "predicted": 34.7,
+          "error": -4.3,
+          "traffic": "Medium",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 17.0,
+          "error": -10.0,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 30.0,
+          "predicted": 23.6,
+          "error": -6.4,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 29.7,
+          "error": 2.7,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 32.0,
+          "predicted": 28.4,
+          "error": -3.6,
+          "traffic": "Medium",
+          "weather": "Fog"
+        },
+        {
+          "actual": 40.0,
+          "predicted": 41.4,
+          "error": 1.4,
+          "traffic": "Medium",
+          "weather": "Fog"
+        },
+        {
+          "actual": 35.0,
+          "predicted": 39.0,
+          "error": 4.0,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 18.0,
+          "predicted": 18.5,
+          "error": 0.5,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 15.3,
+          "error": -3.7,
+          "traffic": "Low",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 11.0,
+          "predicted": 19.9,
+          "error": 8.9,
+          "traffic": "Medium",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 37.0,
+          "predicted": 42.6,
+          "error": 5.6,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 24.6,
+          "error": 4.6,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 49.0,
+          "predicted": 45.4,
+          "error": -3.6,
+          "traffic": "Jam",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 24.0,
+          "predicted": 19.0,
+          "error": -5.0,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 23.5,
+          "error": 2.5,
+          "traffic": "High",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 21.9,
+          "error": 1.9,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 33.0,
+          "predicted": 36.9,
+          "error": 3.9,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 19.3,
+          "error": 4.3,
+          "traffic": "Unknown",
+          "weather": "Unknown"
+        },
+        {
+          "actual": 48.0,
+          "predicted": 43.3,
+          "error": -4.7,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 23.0,
+          "predicted": 21.3,
+          "error": -1.7,
+          "traffic": "High",
+          "weather": "Fog"
+        },
+        {
+          "actual": 22.0,
+          "predicted": 18.8,
+          "error": -3.2,
+          "traffic": "High",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 22.0,
+          "predicted": 20.0,
+          "error": -2.0,
+          "traffic": "Jam",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 12.0,
+          "predicted": 15.7,
+          "error": 3.7,
+          "traffic": "Medium",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 39.0,
+          "predicted": 34.5,
+          "error": -4.5,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 26.0,
+          "predicted": 23.0,
+          "error": -3.0,
+          "traffic": "Low",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 34.0,
+          "predicted": 37.1,
+          "error": 3.1,
+          "traffic": "Medium",
+          "weather": "Fog"
+        },
+        {
+          "actual": 36.0,
+          "predicted": 38.3,
+          "error": 2.3,
+          "traffic": "Medium",
+          "weather": "Windy"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 25.3,
+          "error": 5.3,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 23.0,
+          "predicted": 19.8,
+          "error": -3.2,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 17.7,
+          "error": 2.7,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 18.0,
+          "predicted": 13.9,
+          "error": -4.1,
+          "traffic": "Medium",
+          "weather": "Fog"
+        },
+        {
+          "actual": 17.0,
+          "predicted": 21.1,
+          "error": 4.1,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 10.0,
+          "predicted": 13.8,
+          "error": 3.8,
+          "traffic": "Low",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 18.0,
+          "predicted": 18.5,
+          "error": 0.5,
+          "traffic": "Low",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 16.3,
+          "error": 1.3,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 22.0,
+          "predicted": 20.1,
+          "error": -1.9,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 26.1,
+          "error": -1.9,
+          "traffic": "High",
+          "weather": "Fog"
+        },
+        {
+          "actual": 41.0,
+          "predicted": 41.4,
+          "error": 0.4,
+          "traffic": "Medium",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 21.3,
+          "error": 1.3,
+          "traffic": "Medium",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 22.0,
+          "predicted": 19.8,
+          "error": -2.2,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 16.0,
+          "predicted": 20.8,
+          "error": 4.8,
+          "traffic": "Jam",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 16.0,
+          "predicted": 22.7,
+          "error": 6.7,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 26.0,
+          "predicted": 23.2,
+          "error": -2.8,
+          "traffic": "High",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 29.0,
+          "error": 2.0,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 19.6,
+          "error": 4.6,
+          "traffic": "Medium",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 23.0,
+          "error": 2.0,
+          "traffic": "Jam",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 53.0,
+          "predicted": 51.1,
+          "error": -1.9,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 17.0,
+          "predicted": 23.0,
+          "error": 6.0,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 24.4,
+          "error": -3.6,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 30.0,
+          "predicted": 29.6,
+          "error": -0.4,
+          "traffic": "High",
+          "weather": "Fog"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 23.7,
+          "error": 2.7,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 20.3,
+          "error": 5.3,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 16.0,
+          "predicted": 21.3,
+          "error": 5.3,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 23.0,
+          "predicted": 25.8,
+          "error": 2.8,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 17.0,
+          "predicted": 16.8,
+          "error": -0.2,
+          "traffic": "Medium",
+          "weather": "Fog"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 15.0,
+          "error": -4.0,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 26.0,
+          "predicted": 28.5,
+          "error": 2.5,
+          "traffic": "Medium",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 32.0,
+          "predicted": 37.1,
+          "error": 5.1,
+          "traffic": "Medium",
+          "weather": "Fog"
+        },
+        {
+          "actual": 34.0,
+          "predicted": 38.6,
+          "error": 4.6,
+          "traffic": "Jam",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 10.0,
+          "predicted": 14.1,
+          "error": 4.1,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 25.1,
+          "error": 4.1,
+          "traffic": "High",
+          "weather": "Fog"
+        },
+        {
+          "actual": 42.0,
+          "predicted": 41.1,
+          "error": -0.9,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 41.0,
+          "predicted": 44.6,
+          "error": 3.6,
+          "traffic": "Jam",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 28.4,
+          "error": 1.4,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 30.0,
+          "predicted": 25.8,
+          "error": -4.2,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 13.0,
+          "predicted": 12.6,
+          "error": -0.4,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 21.6,
+          "error": 6.6,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 11.0,
+          "predicted": 13.4,
+          "error": 2.4,
+          "traffic": "Medium",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 23.6,
+          "error": 3.6,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 29.0,
+          "predicted": 24.8,
+          "error": -4.2,
+          "traffic": "Low",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 23.2,
+          "error": -4.8,
+          "traffic": "High",
+          "weather": "Windy"
+        },
+        {
+          "actual": 25.0,
+          "predicted": 24.4,
+          "error": -0.6,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 36.0,
+          "predicted": 36.9,
+          "error": 0.9,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 19.5,
+          "error": -0.5,
+          "traffic": "Jam",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 30.0,
+          "predicted": 27.7,
+          "error": -2.3,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 44.0,
+          "predicted": 47.6,
+          "error": 3.6,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 36.0,
+          "predicted": 41.1,
+          "error": 5.1,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 13.0,
+          "predicted": 15.6,
+          "error": 2.6,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 19.3,
+          "error": 4.3,
+          "traffic": "High",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 25.0,
+          "predicted": 19.6,
+          "error": -5.4,
+          "traffic": "Medium",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 19.0,
+          "error": -1.0,
+          "traffic": "Medium",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 18.0,
+          "error": -3.0,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 13.0,
+          "predicted": 14.1,
+          "error": 1.1,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 25.0,
+          "predicted": 24.8,
+          "error": -0.2,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 24.8,
+          "error": 3.8,
+          "traffic": "Low",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 26.0,
+          "predicted": 28.4,
+          "error": 2.4,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 46.0,
+          "predicted": 36.8,
+          "error": -9.2,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 45.0,
+          "predicted": 42.0,
+          "error": -3.0,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 24.0,
+          "error": 3.0,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 37.0,
+          "predicted": 32.7,
+          "error": -4.3,
+          "traffic": "Jam",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 20.8,
+          "error": 0.8,
+          "traffic": "Medium",
+          "weather": "Windy"
+        },
+        {
+          "actual": 18.0,
+          "predicted": 15.1,
+          "error": -2.9,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 24.0,
+          "predicted": 25.0,
+          "error": 1.0,
+          "traffic": "Medium",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 36.0,
+          "predicted": 28.8,
+          "error": -7.2,
+          "traffic": "Jam",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 41.0,
+          "predicted": 41.6,
+          "error": 0.6,
+          "traffic": "Jam",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 35.0,
+          "predicted": 38.9,
+          "error": 3.9,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 33.0,
+          "predicted": 38.8,
+          "error": 5.8,
+          "traffic": "High",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 28.6,
+          "error": 0.6,
+          "traffic": "High",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 36.0,
+          "predicted": 36.9,
+          "error": 0.9,
+          "traffic": "Medium",
+          "weather": "Fog"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 21.7,
+          "error": 1.7,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 16.0,
+          "predicted": 20.8,
+          "error": 4.8,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 24.2,
+          "error": -3.8,
+          "traffic": "Unknown",
+          "weather": "Unknown"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 14.4,
+          "error": -0.6,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 29.0,
+          "predicted": 30.6,
+          "error": 1.6,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 17.0,
+          "predicted": 18.2,
+          "error": 1.2,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 24.0,
+          "predicted": 23.0,
+          "error": -1.0,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 26.0,
+          "predicted": 28.4,
+          "error": 2.4,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 23.0,
+          "error": -4.0,
+          "traffic": "Jam",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 29.0,
+          "predicted": 25.7,
+          "error": -3.3,
+          "traffic": "Medium",
+          "weather": "Windy"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 25.8,
+          "error": 4.8,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 28.4,
+          "error": 7.4,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 10.0,
+          "predicted": 13.4,
+          "error": 3.4,
+          "traffic": "Jam",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 25.0,
+          "predicted": 23.9,
+          "error": -1.1,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 45.0,
+          "predicted": 40.9,
+          "error": -4.1,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 30.0,
+          "predicted": 19.3,
+          "error": -10.7,
+          "traffic": "Jam",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 18.0,
+          "predicted": 20.1,
+          "error": 2.1,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 34.0,
+          "predicted": 34.7,
+          "error": 0.7,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 14.0,
+          "predicted": 14.6,
+          "error": 0.6,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 43.0,
+          "predicted": 39.8,
+          "error": -3.2,
+          "traffic": "Medium",
+          "weather": "Fog"
+        },
+        {
+          "actual": 25.0,
+          "predicted": 32.7,
+          "error": 7.7,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 14.4,
+          "error": -0.6,
+          "traffic": "Low",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 25.6,
+          "error": -2.4,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 49.0,
+          "predicted": 35.0,
+          "error": -14.0,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 12.0,
+          "predicted": 18.4,
+          "error": 6.4,
+          "traffic": "Medium",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 19.4,
+          "error": 4.4,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 15.9,
+          "error": 0.9,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 25.3,
+          "error": 5.3,
+          "traffic": "Jam",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 23.0,
+          "error": -4.0,
+          "traffic": "Jam",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 24.0,
+          "predicted": 29.0,
+          "error": 5.0,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 23.0,
+          "predicted": 24.6,
+          "error": 1.6,
+          "traffic": "Medium",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 29.0,
+          "predicted": 21.4,
+          "error": -7.6,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 30.0,
+          "predicted": 38.0,
+          "error": 8.0,
+          "traffic": "Jam",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 23.0,
+          "error": -4.0,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 19.4,
+          "error": 0.4,
+          "traffic": "Medium",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 32.0,
+          "predicted": 32.3,
+          "error": 0.3,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 40.0,
+          "predicted": 40.4,
+          "error": 0.4,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 37.0,
+          "predicted": 37.4,
+          "error": 0.4,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 16.0,
+          "predicted": 22.1,
+          "error": 6.1,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 17.6,
+          "error": -1.4,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 25.0,
+          "predicted": 27.8,
+          "error": 2.8,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 12.0,
+          "predicted": 23.0,
+          "error": 11.0,
+          "traffic": "Jam",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 44.0,
+          "predicted": 39.0,
+          "error": -5.0,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 30.0,
+          "predicted": 38.6,
+          "error": 8.6,
+          "traffic": "Jam",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 23.0,
+          "error": -4.0,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 30.4,
+          "error": 9.4,
+          "traffic": "Unknown",
+          "weather": "Unknown"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 24.9,
+          "error": 3.9,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 24.0,
+          "error": 4.0,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 26.0,
+          "predicted": 23.1,
+          "error": -2.9,
+          "traffic": "Medium",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 23.0,
+          "error": 3.0,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 17.6,
+          "error": -2.4,
+          "traffic": "Jam",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 22.0,
+          "predicted": 25.7,
+          "error": 3.7,
+          "traffic": "Medium",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 23.6,
+          "error": -4.4,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 32.8,
+          "error": 5.8,
+          "traffic": "Medium",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 24.8,
+          "error": 5.8,
+          "traffic": "Medium",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 15.0,
+          "error": -0.0,
+          "traffic": "Low",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 15.6,
+          "error": -3.4,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 26.0,
+          "predicted": 30.1,
+          "error": 4.1,
+          "traffic": "Medium",
+          "weather": "Fog"
+        },
+        {
+          "actual": 51.0,
+          "predicted": 37.1,
+          "error": -13.9,
+          "traffic": "High",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 35.0,
+          "predicted": 39.2,
+          "error": 4.2,
+          "traffic": "Medium",
+          "weather": "Windy"
+        },
+        {
+          "actual": 40.0,
+          "predicted": 40.2,
+          "error": 0.2,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 18.0,
+          "predicted": 17.1,
+          "error": -0.9,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 17.0,
+          "predicted": 23.0,
+          "error": 6.0,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 18.0,
+          "predicted": 14.7,
+          "error": -3.3,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 25.0,
+          "predicted": 26.5,
+          "error": 1.5,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 22.0,
+          "predicted": 25.2,
+          "error": 3.2,
+          "traffic": "Jam",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 35.0,
+          "predicted": 39.7,
+          "error": 4.7,
+          "traffic": "Medium",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 22.0,
+          "predicted": 20.3,
+          "error": -1.7,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 23.0,
+          "predicted": 27.7,
+          "error": 4.7,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 38.0,
+          "predicted": 42.9,
+          "error": 4.9,
+          "traffic": "Jam",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 17.0,
+          "predicted": 23.0,
+          "error": 6.0,
+          "traffic": "Jam",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 33.0,
+          "predicted": 25.5,
+          "error": -7.5,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 15.1,
+          "error": -3.9,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 47.0,
+          "predicted": 42.5,
+          "error": -4.5,
+          "traffic": "High",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 32.0,
+          "predicted": 36.9,
+          "error": 4.9,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 26.0,
+          "predicted": 23.0,
+          "error": -3.0,
+          "traffic": "Medium",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 18.0,
+          "predicted": 22.2,
+          "error": 4.2,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 30.6,
+          "error": 2.6,
+          "traffic": "Medium",
+          "weather": "Windy"
+        },
+        {
+          "actual": 23.0,
+          "predicted": 26.4,
+          "error": 3.4,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 15.0,
+          "error": -4.0,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 49.0,
+          "predicted": 41.3,
+          "error": -7.7,
+          "traffic": "Jam",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 24.0,
+          "predicted": 21.4,
+          "error": -2.6,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 10.0,
+          "predicted": 13.9,
+          "error": 3.9,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 25.4,
+          "error": -2.6,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 49.0,
+          "predicted": 41.7,
+          "error": -7.3,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 13.0,
+          "predicted": 15.5,
+          "error": 2.5,
+          "traffic": "Medium",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 29.5,
+          "error": 1.5,
+          "traffic": "High",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 14.0,
+          "predicted": 14.4,
+          "error": 0.4,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 43.0,
+          "predicted": 47.0,
+          "error": 4.0,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 16.0,
+          "predicted": 23.0,
+          "error": 7.0,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 23.2,
+          "error": 4.2,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 21.2,
+          "error": 1.2,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 32.0,
+          "predicted": 32.0,
+          "error": -0.0,
+          "traffic": "High",
+          "weather": "Fog"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 25.6,
+          "error": 4.6,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 36.0,
+          "predicted": 26.5,
+          "error": -9.5,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 23.0,
+          "error": -5.0,
+          "traffic": "Low",
+          "weather": "Windy"
+        }
+      ],
+      "error_histogram": [
+        {
+          "bucket": "-25 to -15",
+          "count": 12
+        },
+        {
+          "bucket": "-15 to -10",
+          "count": 94
+        },
+        {
+          "bucket": "-10 to -6",
+          "count": 566
+        },
+        {
+          "bucket": "-6 to -3",
+          "count": 1466
+        },
+        {
+          "bucket": "-3 to 0",
+          "count": 2355
+        },
+        {
+          "bucket": "0 to 3",
+          "count": 2376
+        },
+        {
+          "bucket": "3 to 6",
+          "count": 1618
+        },
+        {
+          "bucket": "6 to 10",
+          "count": 550
+        },
+        {
+          "bucket": "10 to 15",
+          "count": 67
+        },
+        {
+          "bucket": "15 to 25",
+          "count": 13
+        }
+      ],
+      "is_active": false,
+      "trained_at": "2026-12-30T08:26:37.787544+00:00"
+    },
+    {
+      "model_version": "random_forest_v1",
+      "model_name": "Random Forest Regressor",
+      "algorithm": "RandomForestRegressor",
+      "artifact_file": "random_forest_v1.joblib",
+      "mae": 3.211,
+      "rmse": 4.009,
+      "r2": 0.821,
+      "mape": 13.92,
+      "residual_std": 4.009,
+      "train_rows": 36467,
+      "test_rows": 9117,
+      "training_time_sec": 9.72,
+      "split_strategy": "chronological_80_20",
+      "train_date_range": "2022-02-11 to 2022-03-29",
+      "test_date_range": "2022-03-29 to 2022-04-06",
+      "features": [
+        "distance_km",
+        "rider_age",
+        "rider_rating",
+        "vehicle_condition",
+        "multiple_deliveries",
+        "prep_time_min",
+        "order_hour",
+        "day_of_week",
+        "is_weekend",
+        "is_peak_hour",
+        "hour_sin",
+        "hour_cos",
+        "traffic_severity",
+        "weather_severity",
+        "distance_x_traffic",
+        "distance_x_weather",
+        "distance_x_multiple",
+        "festival_flag",
+        "hist_city_avg_min",
+        "hist_city_traffic_avg_min",
+        "weather",
+        "traffic",
+        "order_type",
+        "vehicle_type",
+        "city_type",
+        "city_code"
+      ],
+      "feature_importance": [
+        {
+          "feature": "distance_x_traffic",
+          "label": "Distance \u00d7 Traffic Load",
+          "importance": 0.2407
+        },
+        {
+          "feature": "rider_rating",
+          "label": "Rider Rating",
+          "importance": 0.1804
+        },
+        {
+          "feature": "weather",
+          "label": "Weather Condition",
+          "importance": 0.1494
+        },
+        {
+          "feature": "rider_age",
+          "label": "Rider Age",
+          "importance": 0.1093
+        },
+        {
+          "feature": "vehicle_condition",
+          "label": "Vehicle Condition",
+          "importance": 0.1009
+        },
+        {
+          "feature": "distance_x_weather",
+          "label": "Distance \u00d7 Weather Risk",
+          "importance": 0.064
+        },
+        {
+          "feature": "traffic",
+          "label": "Traffic Density",
+          "importance": 0.0385
+        },
+        {
+          "feature": "distance_km",
+          "label": "Delivery Distance (km)",
+          "importance": 0.0226
+        },
+        {
+          "feature": "multiple_deliveries",
+          "label": "Batched Deliveries",
+          "importance": 0.0208
+        },
+        {
+          "feature": "hist_city_traffic_avg_min",
+          "label": "City \u00d7 Traffic Baseline",
+          "importance": 0.0206
+        },
+        {
+          "feature": "distance_x_multiple",
+          "label": "Distance \u00d7 Multi-Drop",
+          "importance": 0.0133
+        },
+        {
+          "feature": "festival_flag",
+          "label": "Festival Surge",
+          "importance": 0.0075
+        },
+        {
+          "feature": "hist_city_avg_min",
+          "label": "City Historical Baseline",
+          "importance": 0.0062
+        },
+        {
+          "feature": "city_type",
+          "label": "City Tier",
+          "importance": 0.0043
+        }
+      ],
+      "slice_metrics": {
+        "traffic": [
+          {
+            "segment": "Low",
+            "count": 3138,
+            "avg_actual_min": 21.39,
+            "avg_pred_min": 21.47,
+            "mae": 2.7,
+            "rmse": 3.31
+          },
+          {
+            "segment": "Jam",
+            "count": 2932,
+            "avg_actual_min": 31.45,
+            "avg_pred_min": 31.39,
+            "mae": 3.59,
+            "rmse": 4.39
+          },
+          {
+            "segment": "Medium",
+            "count": 2053,
+            "avg_actual_min": 26.51,
+            "avg_pred_min": 26.77,
+            "mae": 3.14,
+            "rmse": 3.9
+          },
+          {
+            "segment": "High",
+            "count": 870,
+            "avg_actual_min": 27.01,
+            "avg_pred_min": 26.9,
+            "mae": 3.57,
+            "rmse": 4.55
+          },
+          {
+            "segment": "Unknown",
+            "count": 124,
+            "avg_actual_min": 26.21,
+            "avg_pred_min": 26.11,
+            "mae": 5.88,
+            "rmse": 7.21
+          }
+        ],
+        "weather": [
+          {
+            "segment": "Fog",
+            "count": 1570,
+            "avg_actual_min": 29.07,
+            "avg_pred_min": 29.08,
+            "mae": 2.84,
+            "rmse": 3.55
+          },
+          {
+            "segment": "Windy",
+            "count": 1546,
+            "avg_actual_min": 26.55,
+            "avg_pred_min": 26.54,
+            "mae": 3.43,
+            "rmse": 4.26
+          },
+          {
+            "segment": "Sandstorms",
+            "count": 1493,
+            "avg_actual_min": 26.06,
+            "avg_pred_min": 25.99,
+            "mae": 3.46,
+            "rmse": 4.32
+          },
+          {
+            "segment": "Stormy",
+            "count": 1487,
+            "avg_actual_min": 25.58,
+            "avg_pred_min": 25.56,
+            "mae": 3.29,
+            "rmse": 4.07
+          },
+          {
+            "segment": "Cloudy",
+            "count": 1450,
+            "avg_actual_min": 29.08,
+            "avg_pred_min": 29.18,
+            "mae": 2.83,
+            "rmse": 3.53
+          },
+          {
+            "segment": "Sunny",
+            "count": 1447,
+            "avg_actual_min": 21.75,
+            "avg_pred_min": 22.09,
+            "mae": 3.19,
+            "rmse": 3.86
+          },
+          {
+            "segment": "Unknown",
+            "count": 124,
+            "avg_actual_min": 26.21,
+            "avg_pred_min": 26.11,
+            "mae": 5.88,
+            "rmse": 7.21
+          }
+        ],
+        "city_type": [
+          {
+            "segment": "Metropolitan",
+            "count": 7125,
+            "avg_actual_min": 27.22,
+            "avg_pred_min": 27.2,
+            "mae": 3.21,
+            "rmse": 4.01
+          },
+          {
+            "segment": "Urban",
+            "count": 1954,
+            "avg_actual_min": 22.88,
+            "avg_pred_min": 23.3,
+            "mae": 3.16,
+            "rmse": 3.95
+          },
+          {
+            "segment": "Semi-Urban",
+            "count": 38,
+            "avg_actual_min": 49.24,
+            "avg_pred_min": 44.24,
+            "mae": 5.22,
+            "rmse": 6.19
+          }
+        ]
+      },
+      "pred_vs_actual_sample": [
+        {
+          "actual": 16.0,
+          "predicted": 14.5,
+          "error": -1.5,
+          "traffic": "Low",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 16.0,
+          "predicted": 18.8,
+          "error": 2.8,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 24.5,
+          "error": -2.5,
+          "traffic": "Medium",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 10.0,
+          "predicted": 17.5,
+          "error": 7.5,
+          "traffic": "Jam",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 26.0,
+          "predicted": 24.8,
+          "error": -1.2,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 44.0,
+          "predicted": 40.9,
+          "error": -3.1,
+          "traffic": "Jam",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 14.1,
+          "error": -4.9,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 28.3,
+          "error": 8.3,
+          "traffic": "Medium",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 17.0,
+          "predicted": 15.0,
+          "error": -2.0,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 29.0,
+          "predicted": 21.6,
+          "error": -7.4,
+          "traffic": "Low",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 33.0,
+          "predicted": 35.2,
+          "error": 2.2,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 11.0,
+          "predicted": 14.2,
+          "error": 3.2,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 19.4,
+          "error": 4.4,
+          "traffic": "High",
+          "weather": "Windy"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 20.3,
+          "error": 1.3,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 22.0,
+          "predicted": 20.2,
+          "error": -1.8,
+          "traffic": "Jam",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 21.6,
+          "error": -5.4,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 13.0,
+          "predicted": 14.0,
+          "error": 1.0,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 29.0,
+          "predicted": 23.3,
+          "error": -5.7,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 17.0,
+          "predicted": 13.6,
+          "error": -3.4,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 34.0,
+          "predicted": 25.2,
+          "error": -8.8,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 17.0,
+          "predicted": 17.4,
+          "error": 0.4,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 24.5,
+          "error": -3.5,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 16.0,
+          "predicted": 18.2,
+          "error": 2.2,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 22.0,
+          "predicted": 24.8,
+          "error": 2.8,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 11.0,
+          "predicted": 15.7,
+          "error": 4.7,
+          "traffic": "Medium",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 39.0,
+          "predicted": 35.2,
+          "error": -3.8,
+          "traffic": "Medium",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 16.5,
+          "error": -10.5,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 30.0,
+          "predicted": 24.6,
+          "error": -5.4,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 29.0,
+          "error": 2.0,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 32.0,
+          "predicted": 28.8,
+          "error": -3.2,
+          "traffic": "Medium",
+          "weather": "Fog"
+        },
+        {
+          "actual": 40.0,
+          "predicted": 40.0,
+          "error": -0.0,
+          "traffic": "Medium",
+          "weather": "Fog"
+        },
+        {
+          "actual": 35.0,
+          "predicted": 37.3,
+          "error": 2.3,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 18.0,
+          "predicted": 18.2,
+          "error": 0.2,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 15.4,
+          "error": -3.6,
+          "traffic": "Low",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 11.0,
+          "predicted": 15.1,
+          "error": 4.1,
+          "traffic": "Medium",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 37.0,
+          "predicted": 40.5,
+          "error": 3.5,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 24.9,
+          "error": 4.9,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 49.0,
+          "predicted": 44.8,
+          "error": -4.2,
+          "traffic": "Jam",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 24.0,
+          "predicted": 20.9,
+          "error": -3.1,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 21.7,
+          "error": 0.7,
+          "traffic": "High",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 21.2,
+          "error": 1.2,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 33.0,
+          "predicted": 36.3,
+          "error": 3.3,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 17.4,
+          "error": 2.4,
+          "traffic": "Unknown",
+          "weather": "Unknown"
+        },
+        {
+          "actual": 48.0,
+          "predicted": 41.4,
+          "error": -6.6,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 23.0,
+          "predicted": 20.7,
+          "error": -2.3,
+          "traffic": "High",
+          "weather": "Fog"
+        },
+        {
+          "actual": 22.0,
+          "predicted": 18.7,
+          "error": -3.3,
+          "traffic": "High",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 22.0,
+          "predicted": 19.7,
+          "error": -2.3,
+          "traffic": "Jam",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 12.0,
+          "predicted": 15.7,
+          "error": 3.7,
+          "traffic": "Medium",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 39.0,
+          "predicted": 35.2,
+          "error": -3.8,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 26.0,
+          "predicted": 21.2,
+          "error": -4.8,
+          "traffic": "Low",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 34.0,
+          "predicted": 38.1,
+          "error": 4.1,
+          "traffic": "Medium",
+          "weather": "Fog"
+        },
+        {
+          "actual": 36.0,
+          "predicted": 38.4,
+          "error": 2.4,
+          "traffic": "Medium",
+          "weather": "Windy"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 24.5,
+          "error": 4.5,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 23.0,
+          "predicted": 20.0,
+          "error": -3.0,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 18.0,
+          "error": 3.0,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 18.0,
+          "predicted": 16.9,
+          "error": -1.1,
+          "traffic": "Medium",
+          "weather": "Fog"
+        },
+        {
+          "actual": 17.0,
+          "predicted": 22.1,
+          "error": 5.1,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 10.0,
+          "predicted": 13.3,
+          "error": 3.3,
+          "traffic": "Low",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 18.0,
+          "predicted": 19.4,
+          "error": 1.4,
+          "traffic": "Low",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 16.2,
+          "error": 1.2,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 22.0,
+          "predicted": 20.2,
+          "error": -1.8,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 25.2,
+          "error": -2.8,
+          "traffic": "High",
+          "weather": "Fog"
+        },
+        {
+          "actual": 41.0,
+          "predicted": 41.6,
+          "error": 0.6,
+          "traffic": "Medium",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 22.3,
+          "error": 2.3,
+          "traffic": "Medium",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 22.0,
+          "predicted": 19.3,
+          "error": -2.7,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 16.0,
+          "predicted": 21.5,
+          "error": 5.5,
+          "traffic": "Jam",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 16.0,
+          "predicted": 22.2,
+          "error": 6.2,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 26.0,
+          "predicted": 24.7,
+          "error": -1.3,
+          "traffic": "High",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 30.4,
+          "error": 3.4,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 20.6,
+          "error": 5.6,
+          "traffic": "Medium",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 22.9,
+          "error": 1.9,
+          "traffic": "Jam",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 53.0,
+          "predicted": 50.2,
+          "error": -2.8,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 17.0,
+          "predicted": 22.7,
+          "error": 5.7,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 24.8,
+          "error": -3.2,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 30.0,
+          "predicted": 29.6,
+          "error": -0.4,
+          "traffic": "High",
+          "weather": "Fog"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 23.7,
+          "error": 2.7,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 19.9,
+          "error": 4.9,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 16.0,
+          "predicted": 17.7,
+          "error": 1.7,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 23.0,
+          "predicted": 25.7,
+          "error": 2.7,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 17.0,
+          "predicted": 17.1,
+          "error": 0.1,
+          "traffic": "Medium",
+          "weather": "Fog"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 14.7,
+          "error": -4.3,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 26.0,
+          "predicted": 30.5,
+          "error": 4.5,
+          "traffic": "Medium",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 32.0,
+          "predicted": 36.6,
+          "error": 4.6,
+          "traffic": "Medium",
+          "weather": "Fog"
+        },
+        {
+          "actual": 34.0,
+          "predicted": 37.6,
+          "error": 3.6,
+          "traffic": "Jam",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 10.0,
+          "predicted": 14.2,
+          "error": 4.2,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 23.9,
+          "error": 2.9,
+          "traffic": "High",
+          "weather": "Fog"
+        },
+        {
+          "actual": 42.0,
+          "predicted": 42.0,
+          "error": -0.0,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 41.0,
+          "predicted": 45.2,
+          "error": 4.2,
+          "traffic": "Jam",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 27.7,
+          "error": 0.7,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 30.0,
+          "predicted": 25.4,
+          "error": -4.6,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 13.0,
+          "predicted": 14.1,
+          "error": 1.1,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 21.8,
+          "error": 6.8,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 11.0,
+          "predicted": 13.6,
+          "error": 2.6,
+          "traffic": "Medium",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 25.1,
+          "error": 5.1,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 29.0,
+          "predicted": 24.8,
+          "error": -4.2,
+          "traffic": "Low",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 24.8,
+          "error": -3.2,
+          "traffic": "High",
+          "weather": "Windy"
+        },
+        {
+          "actual": 25.0,
+          "predicted": 25.0,
+          "error": -0.0,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 36.0,
+          "predicted": 37.0,
+          "error": 1.0,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 17.9,
+          "error": -2.1,
+          "traffic": "Jam",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 30.0,
+          "predicted": 27.6,
+          "error": -2.4,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 44.0,
+          "predicted": 46.5,
+          "error": 2.5,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 36.0,
+          "predicted": 41.6,
+          "error": 5.6,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 13.0,
+          "predicted": 15.7,
+          "error": 2.7,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 22.4,
+          "error": 7.4,
+          "traffic": "High",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 25.0,
+          "predicted": 20.9,
+          "error": -4.1,
+          "traffic": "Medium",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 19.2,
+          "error": -0.8,
+          "traffic": "Medium",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 18.5,
+          "error": -2.5,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 13.0,
+          "predicted": 14.1,
+          "error": 1.1,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 25.0,
+          "predicted": 24.5,
+          "error": -0.5,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 25.1,
+          "error": 4.1,
+          "traffic": "Low",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 26.0,
+          "predicted": 27.9,
+          "error": 1.9,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 46.0,
+          "predicted": 35.3,
+          "error": -10.7,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 45.0,
+          "predicted": 43.0,
+          "error": -2.0,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 22.9,
+          "error": 1.9,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 37.0,
+          "predicted": 34.0,
+          "error": -3.0,
+          "traffic": "Jam",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 21.8,
+          "error": 1.8,
+          "traffic": "Medium",
+          "weather": "Windy"
+        },
+        {
+          "actual": 18.0,
+          "predicted": 14.6,
+          "error": -3.4,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 24.0,
+          "predicted": 25.8,
+          "error": 1.8,
+          "traffic": "Medium",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 36.0,
+          "predicted": 30.4,
+          "error": -5.6,
+          "traffic": "Jam",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 41.0,
+          "predicted": 41.8,
+          "error": 0.8,
+          "traffic": "Jam",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 35.0,
+          "predicted": 38.9,
+          "error": 3.9,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 33.0,
+          "predicted": 38.0,
+          "error": 5.0,
+          "traffic": "High",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 25.8,
+          "error": -2.2,
+          "traffic": "High",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 36.0,
+          "predicted": 35.5,
+          "error": -0.5,
+          "traffic": "Medium",
+          "weather": "Fog"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 22.0,
+          "error": 2.0,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 16.0,
+          "predicted": 22.0,
+          "error": 6.0,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 23.9,
+          "error": -4.1,
+          "traffic": "Unknown",
+          "weather": "Unknown"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 14.1,
+          "error": -0.9,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 29.0,
+          "predicted": 29.4,
+          "error": 0.4,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 17.0,
+          "predicted": 18.7,
+          "error": 1.7,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 24.0,
+          "predicted": 23.0,
+          "error": -1.0,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 26.0,
+          "predicted": 28.1,
+          "error": 2.1,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 23.1,
+          "error": -3.9,
+          "traffic": "Jam",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 29.0,
+          "predicted": 26.0,
+          "error": -3.0,
+          "traffic": "Medium",
+          "weather": "Windy"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 27.1,
+          "error": 6.1,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 26.9,
+          "error": 5.9,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 10.0,
+          "predicted": 12.6,
+          "error": 2.6,
+          "traffic": "Jam",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 25.0,
+          "predicted": 24.6,
+          "error": -0.4,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 45.0,
+          "predicted": 40.9,
+          "error": -4.1,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 30.0,
+          "predicted": 21.1,
+          "error": -8.9,
+          "traffic": "Jam",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 18.0,
+          "predicted": 19.6,
+          "error": 1.6,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 34.0,
+          "predicted": 35.8,
+          "error": 1.8,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 14.0,
+          "predicted": 14.7,
+          "error": 0.7,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 43.0,
+          "predicted": 37.6,
+          "error": -5.4,
+          "traffic": "Medium",
+          "weather": "Fog"
+        },
+        {
+          "actual": 25.0,
+          "predicted": 34.4,
+          "error": 9.4,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 14.4,
+          "error": -0.6,
+          "traffic": "Low",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 24.6,
+          "error": -3.4,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 49.0,
+          "predicted": 38.3,
+          "error": -10.7,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 12.0,
+          "predicted": 17.5,
+          "error": 5.5,
+          "traffic": "Medium",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 18.6,
+          "error": 3.6,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 15.3,
+          "error": 0.3,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 24.5,
+          "error": 4.5,
+          "traffic": "Jam",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 22.9,
+          "error": -4.1,
+          "traffic": "Jam",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 24.0,
+          "predicted": 28.0,
+          "error": 4.0,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 23.0,
+          "predicted": 23.8,
+          "error": 0.8,
+          "traffic": "Medium",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 29.0,
+          "predicted": 22.4,
+          "error": -6.6,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 30.0,
+          "predicted": 37.5,
+          "error": 7.5,
+          "traffic": "Jam",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 22.9,
+          "error": -4.1,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 21.2,
+          "error": 2.2,
+          "traffic": "Medium",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 32.0,
+          "predicted": 32.1,
+          "error": 0.1,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 40.0,
+          "predicted": 37.8,
+          "error": -2.2,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 37.0,
+          "predicted": 39.2,
+          "error": 2.2,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 16.0,
+          "predicted": 22.9,
+          "error": 6.9,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 17.5,
+          "error": -1.5,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 25.0,
+          "predicted": 26.2,
+          "error": 1.2,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 12.0,
+          "predicted": 22.6,
+          "error": 10.6,
+          "traffic": "Jam",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 44.0,
+          "predicted": 39.9,
+          "error": -4.1,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 30.0,
+          "predicted": 38.1,
+          "error": 8.1,
+          "traffic": "Jam",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 22.6,
+          "error": -4.4,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 29.5,
+          "error": 8.5,
+          "traffic": "Unknown",
+          "weather": "Unknown"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 27.8,
+          "error": 6.8,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 24.2,
+          "error": 4.2,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 26.0,
+          "predicted": 22.0,
+          "error": -4.0,
+          "traffic": "Medium",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 23.1,
+          "error": 3.1,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 16.9,
+          "error": -3.1,
+          "traffic": "Jam",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 22.0,
+          "predicted": 25.0,
+          "error": 3.0,
+          "traffic": "Medium",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 22.6,
+          "error": -5.4,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 33.3,
+          "error": 6.3,
+          "traffic": "Medium",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 24.1,
+          "error": 5.1,
+          "traffic": "Medium",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 15.7,
+          "error": 0.7,
+          "traffic": "Low",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 15.5,
+          "error": -3.5,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 26.0,
+          "predicted": 28.8,
+          "error": 2.8,
+          "traffic": "Medium",
+          "weather": "Fog"
+        },
+        {
+          "actual": 51.0,
+          "predicted": 43.8,
+          "error": -7.2,
+          "traffic": "High",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 35.0,
+          "predicted": 35.8,
+          "error": 0.8,
+          "traffic": "Medium",
+          "weather": "Windy"
+        },
+        {
+          "actual": 40.0,
+          "predicted": 41.5,
+          "error": 1.5,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 18.0,
+          "predicted": 17.2,
+          "error": -0.8,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 17.0,
+          "predicted": 22.1,
+          "error": 5.1,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 18.0,
+          "predicted": 13.6,
+          "error": -4.4,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 25.0,
+          "predicted": 30.2,
+          "error": 5.2,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 22.0,
+          "predicted": 27.3,
+          "error": 5.3,
+          "traffic": "Jam",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 35.0,
+          "predicted": 37.9,
+          "error": 2.9,
+          "traffic": "Medium",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 22.0,
+          "predicted": 19.8,
+          "error": -2.2,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 23.0,
+          "predicted": 28.4,
+          "error": 5.4,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 38.0,
+          "predicted": 43.7,
+          "error": 5.7,
+          "traffic": "Jam",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 17.0,
+          "predicted": 23.1,
+          "error": 6.1,
+          "traffic": "Jam",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 33.0,
+          "predicted": 25.9,
+          "error": -7.1,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 15.1,
+          "error": -3.9,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 47.0,
+          "predicted": 42.6,
+          "error": -4.4,
+          "traffic": "High",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 32.0,
+          "predicted": 37.0,
+          "error": 5.0,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 26.0,
+          "predicted": 23.8,
+          "error": -2.2,
+          "traffic": "Medium",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 18.0,
+          "predicted": 21.8,
+          "error": 3.8,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 30.3,
+          "error": 2.3,
+          "traffic": "Medium",
+          "weather": "Windy"
+        },
+        {
+          "actual": 23.0,
+          "predicted": 27.6,
+          "error": 4.6,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 15.1,
+          "error": -3.9,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 49.0,
+          "predicted": 42.4,
+          "error": -6.6,
+          "traffic": "Jam",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 24.0,
+          "predicted": 23.5,
+          "error": -0.5,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 10.0,
+          "predicted": 13.1,
+          "error": 3.1,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 25.5,
+          "error": -2.5,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 49.0,
+          "predicted": 41.6,
+          "error": -7.4,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 13.0,
+          "predicted": 14.8,
+          "error": 1.8,
+          "traffic": "Medium",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 28.0,
+          "error": 0.0,
+          "traffic": "High",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 14.0,
+          "predicted": 14.7,
+          "error": 0.7,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 43.0,
+          "predicted": 45.9,
+          "error": 2.9,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 16.0,
+          "predicted": 22.6,
+          "error": 6.6,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 23.5,
+          "error": 4.5,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 20.2,
+          "error": 0.2,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 32.0,
+          "predicted": 32.5,
+          "error": 0.5,
+          "traffic": "High",
+          "weather": "Fog"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 25.0,
+          "error": 4.0,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 36.0,
+          "predicted": 28.9,
+          "error": -7.1,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 21.8,
+          "error": -6.2,
+          "traffic": "Low",
+          "weather": "Windy"
+        }
+      ],
+      "error_histogram": [
+        {
+          "bucket": "-25 to -15",
+          "count": 8
+        },
+        {
+          "bucket": "-15 to -10",
+          "count": 72
+        },
+        {
+          "bucket": "-10 to -6",
+          "count": 529
+        },
+        {
+          "bucket": "-6 to -3",
+          "count": 1437
+        },
+        {
+          "bucket": "-3 to 0",
+          "count": 2391
+        },
+        {
+          "bucket": "0 to 3",
+          "count": 2472
+        },
+        {
+          "bucket": "3 to 6",
+          "count": 1681
+        },
+        {
+          "bucket": "6 to 10",
+          "count": 483
+        },
+        {
+          "bucket": "10 to 15",
+          "count": 37
+        },
+        {
+          "bucket": "15 to 25",
+          "count": 7
+        }
+      ],
+      "is_active": false,
+      "trained_at": "2026-12-30T08:26:49.114036+00:00"
+    },
+    {
+      "model_version": "xgboost_v1",
+      "model_name": "XGBoost Regressor",
+      "algorithm": "XGBRegressor",
+      "artifact_file": "xgboost_v1.joblib",
+      "mae": 3.166,
+      "rmse": 3.951,
+      "r2": 0.8262,
+      "mape": 13.73,
+      "residual_std": 3.951,
+      "train_rows": 36467,
+      "test_rows": 9117,
+      "training_time_sec": 2.46,
+      "split_strategy": "chronological_80_20",
+      "train_date_range": "2022-02-11 to 2022-03-29",
+      "test_date_range": "2022-03-29 to 2022-04-06",
+      "features": [
+        "distance_km",
+        "rider_age",
+        "rider_rating",
+        "vehicle_condition",
+        "multiple_deliveries",
+        "prep_time_min",
+        "order_hour",
+        "day_of_week",
+        "is_weekend",
+        "is_peak_hour",
+        "hour_sin",
+        "hour_cos",
+        "traffic_severity",
+        "weather_severity",
+        "distance_x_traffic",
+        "distance_x_weather",
+        "distance_x_multiple",
+        "festival_flag",
+        "hist_city_avg_min",
+        "hist_city_traffic_avg_min",
+        "weather",
+        "traffic",
+        "order_type",
+        "vehicle_type",
+        "city_type",
+        "city_code"
+      ],
+      "feature_importance": [
+        {
+          "feature": "weather",
+          "label": "Weather Condition",
+          "importance": 0.3224
+        },
+        {
+          "feature": "traffic",
+          "label": "Traffic Density",
+          "importance": 0.1826
+        },
+        {
+          "feature": "multiple_deliveries",
+          "label": "Batched Deliveries",
+          "importance": 0.0786
+        },
+        {
+          "feature": "distance_x_traffic",
+          "label": "Distance \u00d7 Traffic Load",
+          "importance": 0.0668
+        },
+        {
+          "feature": "vehicle_condition",
+          "label": "Vehicle Condition",
+          "importance": 0.058
+        },
+        {
+          "feature": "rider_rating",
+          "label": "Rider Rating",
+          "importance": 0.0518
+        },
+        {
+          "feature": "festival_flag",
+          "label": "Festival Surge",
+          "importance": 0.0508
+        },
+        {
+          "feature": "city_code",
+          "label": "City",
+          "importance": 0.0436
+        },
+        {
+          "feature": "city_type",
+          "label": "City Tier",
+          "importance": 0.0333
+        },
+        {
+          "feature": "rider_age",
+          "label": "Rider Age",
+          "importance": 0.025
+        },
+        {
+          "feature": "hist_city_traffic_avg_min",
+          "label": "City \u00d7 Traffic Baseline",
+          "importance": 0.0149
+        },
+        {
+          "feature": "distance_x_weather",
+          "label": "Distance \u00d7 Weather Risk",
+          "importance": 0.0138
+        },
+        {
+          "feature": "vehicle_type",
+          "label": "Vehicle Type",
+          "importance": 0.011
+        },
+        {
+          "feature": "distance_km",
+          "label": "Delivery Distance (km)",
+          "importance": 0.0105
+        }
+      ],
+      "slice_metrics": {
+        "traffic": [
+          {
+            "segment": "Low",
+            "count": 3138,
+            "avg_actual_min": 21.39,
+            "avg_pred_min": 21.45,
+            "mae": 2.72,
+            "rmse": 3.32
+          },
+          {
+            "segment": "Jam",
+            "count": 2932,
+            "avg_actual_min": 31.45,
+            "avg_pred_min": 31.41,
+            "mae": 3.52,
+            "rmse": 4.32
+          },
+          {
+            "segment": "Medium",
+            "count": 2053,
+            "avg_actual_min": 26.51,
+            "avg_pred_min": 26.66,
+            "mae": 3.05,
+            "rmse": 3.8
+          },
+          {
+            "segment": "High",
+            "count": 870,
+            "avg_actual_min": 27.01,
+            "avg_pred_min": 26.93,
+            "mae": 3.48,
+            "rmse": 4.44
+          },
+          {
+            "segment": "Unknown",
+            "count": 124,
+            "avg_actual_min": 26.21,
+            "avg_pred_min": 25.55,
+            "mae": 5.68,
+            "rmse": 7.05
+          }
+        ],
+        "weather": [
+          {
+            "segment": "Fog",
+            "count": 1570,
+            "avg_actual_min": 29.07,
+            "avg_pred_min": 29.0,
+            "mae": 2.77,
+            "rmse": 3.46
+          },
+          {
+            "segment": "Windy",
+            "count": 1546,
+            "avg_actual_min": 26.55,
+            "avg_pred_min": 26.5,
+            "mae": 3.4,
+            "rmse": 4.22
+          },
+          {
+            "segment": "Sandstorms",
+            "count": 1493,
+            "avg_actual_min": 26.06,
+            "avg_pred_min": 26.05,
+            "mae": 3.37,
+            "rmse": 4.19
+          },
+          {
+            "segment": "Stormy",
+            "count": 1487,
+            "avg_actual_min": 25.58,
+            "avg_pred_min": 25.58,
+            "mae": 3.23,
+            "rmse": 3.99
+          },
+          {
+            "segment": "Cloudy",
+            "count": 1450,
+            "avg_actual_min": 29.08,
+            "avg_pred_min": 29.18,
+            "mae": 2.84,
+            "rmse": 3.52
+          },
+          {
+            "segment": "Sunny",
+            "count": 1447,
+            "avg_actual_min": 21.75,
+            "avg_pred_min": 22.02,
+            "mae": 3.17,
+            "rmse": 3.89
+          },
+          {
+            "segment": "Unknown",
+            "count": 124,
+            "avg_actual_min": 26.21,
+            "avg_pred_min": 25.55,
+            "mae": 5.68,
+            "rmse": 7.05
+          }
+        ],
+        "city_type": [
+          {
+            "segment": "Metropolitan",
+            "count": 7125,
+            "avg_actual_min": 27.22,
+            "avg_pred_min": 27.23,
+            "mae": 3.19,
+            "rmse": 3.98
+          },
+          {
+            "segment": "Urban",
+            "count": 1954,
+            "avg_actual_min": 22.88,
+            "avg_pred_min": 22.99,
+            "mae": 3.09,
+            "rmse": 3.86
+          },
+          {
+            "segment": "Semi-Urban",
+            "count": 38,
+            "avg_actual_min": 49.24,
+            "avg_pred_min": 47.94,
+            "mae": 2.68,
+            "rmse": 3.55
+          }
+        ]
+      },
+      "pred_vs_actual_sample": [
+        {
+          "actual": 16.0,
+          "predicted": 14.2,
+          "error": -1.8,
+          "traffic": "Low",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 16.0,
+          "predicted": 18.7,
+          "error": 2.7,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 24.9,
+          "error": -2.1,
+          "traffic": "Medium",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 10.0,
+          "predicted": 18.1,
+          "error": 8.1,
+          "traffic": "Jam",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 26.0,
+          "predicted": 24.9,
+          "error": -1.1,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 44.0,
+          "predicted": 41.0,
+          "error": -3.0,
+          "traffic": "Jam",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 14.0,
+          "error": -5.0,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 28.6,
+          "error": 8.6,
+          "traffic": "Medium",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 17.0,
+          "predicted": 15.6,
+          "error": -1.4,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 29.0,
+          "predicted": 22.5,
+          "error": -6.5,
+          "traffic": "Low",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 33.0,
+          "predicted": 34.3,
+          "error": 1.3,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 11.0,
+          "predicted": 14.2,
+          "error": 3.2,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 19.0,
+          "error": 4.0,
+          "traffic": "High",
+          "weather": "Windy"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 19.0,
+          "error": -0.0,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 22.0,
+          "predicted": 20.0,
+          "error": -2.0,
+          "traffic": "Jam",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 23.1,
+          "error": -3.9,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 13.0,
+          "predicted": 14.4,
+          "error": 1.4,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 29.0,
+          "predicted": 23.4,
+          "error": -5.6,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 17.0,
+          "predicted": 14.1,
+          "error": -2.9,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 34.0,
+          "predicted": 26.8,
+          "error": -7.2,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 17.0,
+          "predicted": 17.9,
+          "error": 0.9,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 23.3,
+          "error": -4.7,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 16.0,
+          "predicted": 16.7,
+          "error": 0.7,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 22.0,
+          "predicted": 26.1,
+          "error": 4.1,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 11.0,
+          "predicted": 13.1,
+          "error": 2.1,
+          "traffic": "Medium",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 39.0,
+          "predicted": 34.2,
+          "error": -4.8,
+          "traffic": "Medium",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 19.4,
+          "error": -7.6,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 30.0,
+          "predicted": 25.5,
+          "error": -4.5,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 28.5,
+          "error": 1.5,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 32.0,
+          "predicted": 28.9,
+          "error": -3.1,
+          "traffic": "Medium",
+          "weather": "Fog"
+        },
+        {
+          "actual": 40.0,
+          "predicted": 40.4,
+          "error": 0.4,
+          "traffic": "Medium",
+          "weather": "Fog"
+        },
+        {
+          "actual": 35.0,
+          "predicted": 36.4,
+          "error": 1.4,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 18.0,
+          "predicted": 16.3,
+          "error": -1.7,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 15.0,
+          "error": -4.0,
+          "traffic": "Low",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 11.0,
+          "predicted": 15.8,
+          "error": 4.8,
+          "traffic": "Medium",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 37.0,
+          "predicted": 40.5,
+          "error": 3.5,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 24.7,
+          "error": 4.7,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 49.0,
+          "predicted": 44.0,
+          "error": -5.0,
+          "traffic": "Jam",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 24.0,
+          "predicted": 20.6,
+          "error": -3.4,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 23.6,
+          "error": 2.6,
+          "traffic": "High",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 21.0,
+          "error": 1.0,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 33.0,
+          "predicted": 34.8,
+          "error": 1.8,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 15.8,
+          "error": 0.8,
+          "traffic": "Unknown",
+          "weather": "Unknown"
+        },
+        {
+          "actual": 48.0,
+          "predicted": 40.1,
+          "error": -7.9,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 23.0,
+          "predicted": 20.9,
+          "error": -2.1,
+          "traffic": "High",
+          "weather": "Fog"
+        },
+        {
+          "actual": 22.0,
+          "predicted": 20.5,
+          "error": -1.5,
+          "traffic": "High",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 22.0,
+          "predicted": 20.2,
+          "error": -1.8,
+          "traffic": "Jam",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 12.0,
+          "predicted": 13.6,
+          "error": 1.6,
+          "traffic": "Medium",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 39.0,
+          "predicted": 36.4,
+          "error": -2.6,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 26.0,
+          "predicted": 20.8,
+          "error": -5.2,
+          "traffic": "Low",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 34.0,
+          "predicted": 35.0,
+          "error": 1.0,
+          "traffic": "Medium",
+          "weather": "Fog"
+        },
+        {
+          "actual": 36.0,
+          "predicted": 37.2,
+          "error": 1.2,
+          "traffic": "Medium",
+          "weather": "Windy"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 24.0,
+          "error": 4.0,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 23.0,
+          "predicted": 18.0,
+          "error": -5.0,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 18.3,
+          "error": 3.3,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 18.0,
+          "predicted": 16.3,
+          "error": -1.7,
+          "traffic": "Medium",
+          "weather": "Fog"
+        },
+        {
+          "actual": 17.0,
+          "predicted": 21.4,
+          "error": 4.4,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 10.0,
+          "predicted": 13.5,
+          "error": 3.5,
+          "traffic": "Low",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 18.0,
+          "predicted": 18.9,
+          "error": 0.9,
+          "traffic": "Low",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 16.2,
+          "error": 1.2,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 22.0,
+          "predicted": 18.9,
+          "error": -3.1,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 24.1,
+          "error": -3.9,
+          "traffic": "High",
+          "weather": "Fog"
+        },
+        {
+          "actual": 41.0,
+          "predicted": 42.4,
+          "error": 1.4,
+          "traffic": "Medium",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 20.2,
+          "error": 0.2,
+          "traffic": "Medium",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 22.0,
+          "predicted": 19.3,
+          "error": -2.7,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 16.0,
+          "predicted": 21.6,
+          "error": 5.6,
+          "traffic": "Jam",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 16.0,
+          "predicted": 21.3,
+          "error": 5.3,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 26.0,
+          "predicted": 23.4,
+          "error": -2.6,
+          "traffic": "High",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 29.7,
+          "error": 2.7,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 20.9,
+          "error": 5.9,
+          "traffic": "Medium",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 22.9,
+          "error": 1.9,
+          "traffic": "Jam",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 53.0,
+          "predicted": 52.3,
+          "error": -0.7,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 17.0,
+          "predicted": 22.3,
+          "error": 5.3,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 24.6,
+          "error": -3.4,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 30.0,
+          "predicted": 29.1,
+          "error": -0.9,
+          "traffic": "High",
+          "weather": "Fog"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 22.7,
+          "error": 1.7,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 17.8,
+          "error": 2.8,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 16.0,
+          "predicted": 18.9,
+          "error": 2.9,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 23.0,
+          "predicted": 23.2,
+          "error": 0.2,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 17.0,
+          "predicted": 16.8,
+          "error": -0.2,
+          "traffic": "Medium",
+          "weather": "Fog"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 14.9,
+          "error": -4.1,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 26.0,
+          "predicted": 30.8,
+          "error": 4.8,
+          "traffic": "Medium",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 32.0,
+          "predicted": 34.4,
+          "error": 2.4,
+          "traffic": "Medium",
+          "weather": "Fog"
+        },
+        {
+          "actual": 34.0,
+          "predicted": 37.3,
+          "error": 3.3,
+          "traffic": "Jam",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 10.0,
+          "predicted": 14.0,
+          "error": 4.0,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 24.5,
+          "error": 3.5,
+          "traffic": "High",
+          "weather": "Fog"
+        },
+        {
+          "actual": 42.0,
+          "predicted": 41.0,
+          "error": -1.0,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 41.0,
+          "predicted": 47.4,
+          "error": 6.4,
+          "traffic": "Jam",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 28.0,
+          "error": 1.0,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 30.0,
+          "predicted": 24.9,
+          "error": -5.1,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 13.0,
+          "predicted": 14.8,
+          "error": 1.8,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 22.2,
+          "error": 7.2,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 11.0,
+          "predicted": 14.2,
+          "error": 3.2,
+          "traffic": "Medium",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 26.2,
+          "error": 6.2,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 29.0,
+          "predicted": 24.9,
+          "error": -4.1,
+          "traffic": "Low",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 19.6,
+          "error": -8.4,
+          "traffic": "High",
+          "weather": "Windy"
+        },
+        {
+          "actual": 25.0,
+          "predicted": 25.0,
+          "error": 0.0,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 36.0,
+          "predicted": 36.8,
+          "error": 0.8,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 16.9,
+          "error": -3.1,
+          "traffic": "Jam",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 30.0,
+          "predicted": 27.8,
+          "error": -2.2,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 44.0,
+          "predicted": 47.4,
+          "error": 3.4,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 36.0,
+          "predicted": 42.1,
+          "error": 6.1,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 13.0,
+          "predicted": 15.6,
+          "error": 2.6,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 23.0,
+          "error": 8.0,
+          "traffic": "High",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 25.0,
+          "predicted": 22.5,
+          "error": -2.5,
+          "traffic": "Medium",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 18.3,
+          "error": -1.7,
+          "traffic": "Medium",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 17.8,
+          "error": -3.2,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 13.0,
+          "predicted": 14.5,
+          "error": 1.5,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 25.0,
+          "predicted": 24.3,
+          "error": -0.7,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 25.7,
+          "error": 4.7,
+          "traffic": "Low",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 26.0,
+          "predicted": 28.2,
+          "error": 2.2,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 46.0,
+          "predicted": 37.0,
+          "error": -9.0,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 45.0,
+          "predicted": 43.8,
+          "error": -1.2,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 21.5,
+          "error": 0.5,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 37.0,
+          "predicted": 31.0,
+          "error": -6.0,
+          "traffic": "Jam",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 21.7,
+          "error": 1.7,
+          "traffic": "Medium",
+          "weather": "Windy"
+        },
+        {
+          "actual": 18.0,
+          "predicted": 15.4,
+          "error": -2.6,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 24.0,
+          "predicted": 25.9,
+          "error": 1.9,
+          "traffic": "Medium",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 36.0,
+          "predicted": 30.5,
+          "error": -5.5,
+          "traffic": "Jam",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 41.0,
+          "predicted": 42.1,
+          "error": 1.1,
+          "traffic": "Jam",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 35.0,
+          "predicted": 40.2,
+          "error": 5.2,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 33.0,
+          "predicted": 37.3,
+          "error": 4.3,
+          "traffic": "High",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 26.1,
+          "error": -1.9,
+          "traffic": "High",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 36.0,
+          "predicted": 36.7,
+          "error": 0.7,
+          "traffic": "Medium",
+          "weather": "Fog"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 21.2,
+          "error": 1.2,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 16.0,
+          "predicted": 22.6,
+          "error": 6.6,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 24.7,
+          "error": -3.3,
+          "traffic": "Unknown",
+          "weather": "Unknown"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 15.5,
+          "error": 0.5,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 29.0,
+          "predicted": 30.5,
+          "error": 1.5,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 17.0,
+          "predicted": 18.9,
+          "error": 1.9,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 24.0,
+          "predicted": 22.1,
+          "error": -1.9,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 26.0,
+          "predicted": 25.2,
+          "error": -0.8,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 23.2,
+          "error": -3.8,
+          "traffic": "Jam",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 29.0,
+          "predicted": 26.1,
+          "error": -2.9,
+          "traffic": "Medium",
+          "weather": "Windy"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 23.2,
+          "error": 2.2,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 26.1,
+          "error": 5.1,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 10.0,
+          "predicted": 12.7,
+          "error": 2.7,
+          "traffic": "Jam",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 25.0,
+          "predicted": 23.9,
+          "error": -1.1,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 45.0,
+          "predicted": 39.4,
+          "error": -5.6,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 30.0,
+          "predicted": 20.9,
+          "error": -9.1,
+          "traffic": "Jam",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 18.0,
+          "predicted": 18.5,
+          "error": 0.5,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 34.0,
+          "predicted": 34.3,
+          "error": 0.3,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 14.0,
+          "predicted": 15.6,
+          "error": 1.6,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 43.0,
+          "predicted": 39.0,
+          "error": -4.0,
+          "traffic": "Medium",
+          "weather": "Fog"
+        },
+        {
+          "actual": 25.0,
+          "predicted": 32.1,
+          "error": 7.1,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 15.3,
+          "error": 0.3,
+          "traffic": "Low",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 24.4,
+          "error": -3.6,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 49.0,
+          "predicted": 37.2,
+          "error": -11.8,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 12.0,
+          "predicted": 14.0,
+          "error": 2.0,
+          "traffic": "Medium",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 17.7,
+          "error": 2.7,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 18.3,
+          "error": 3.3,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 24.4,
+          "error": 4.4,
+          "traffic": "Jam",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 22.7,
+          "error": -4.3,
+          "traffic": "Jam",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 24.0,
+          "predicted": 26.6,
+          "error": 2.6,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 23.0,
+          "predicted": 23.9,
+          "error": 0.9,
+          "traffic": "Medium",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 29.0,
+          "predicted": 20.9,
+          "error": -8.1,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 30.0,
+          "predicted": 35.2,
+          "error": 5.2,
+          "traffic": "Jam",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 22.8,
+          "error": -4.2,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 21.3,
+          "error": 2.3,
+          "traffic": "Medium",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 32.0,
+          "predicted": 32.8,
+          "error": 0.8,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 40.0,
+          "predicted": 33.0,
+          "error": -7.0,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 37.0,
+          "predicted": 36.7,
+          "error": -0.3,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 16.0,
+          "predicted": 23.1,
+          "error": 7.1,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 18.1,
+          "error": -0.9,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 25.0,
+          "predicted": 26.6,
+          "error": 1.6,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 12.0,
+          "predicted": 22.8,
+          "error": 10.8,
+          "traffic": "Jam",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 44.0,
+          "predicted": 40.3,
+          "error": -3.7,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 30.0,
+          "predicted": 36.3,
+          "error": 6.3,
+          "traffic": "Jam",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 21.8,
+          "error": -5.2,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 26.9,
+          "error": 5.9,
+          "traffic": "Unknown",
+          "weather": "Unknown"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 27.4,
+          "error": 6.4,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 23.8,
+          "error": 3.8,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 26.0,
+          "predicted": 22.8,
+          "error": -3.2,
+          "traffic": "Medium",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 23.3,
+          "error": 3.3,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 16.2,
+          "error": -3.8,
+          "traffic": "Jam",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 22.0,
+          "predicted": 26.7,
+          "error": 4.7,
+          "traffic": "Medium",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 21.0,
+          "error": -7.0,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 27.0,
+          "predicted": 31.2,
+          "error": 4.2,
+          "traffic": "Medium",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 23.1,
+          "error": 4.1,
+          "traffic": "Medium",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 15.0,
+          "predicted": 16.1,
+          "error": 1.1,
+          "traffic": "Low",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 15.7,
+          "error": -3.3,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 26.0,
+          "predicted": 31.1,
+          "error": 5.1,
+          "traffic": "Medium",
+          "weather": "Fog"
+        },
+        {
+          "actual": 51.0,
+          "predicted": 33.9,
+          "error": -17.1,
+          "traffic": "High",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 35.0,
+          "predicted": 36.6,
+          "error": 1.6,
+          "traffic": "Medium",
+          "weather": "Windy"
+        },
+        {
+          "actual": 40.0,
+          "predicted": 41.2,
+          "error": 1.2,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 18.0,
+          "predicted": 18.5,
+          "error": 0.5,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 17.0,
+          "predicted": 21.8,
+          "error": 4.8,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 18.0,
+          "predicted": 13.0,
+          "error": -5.0,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 25.0,
+          "predicted": 30.2,
+          "error": 5.2,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 22.0,
+          "predicted": 25.9,
+          "error": 3.9,
+          "traffic": "Jam",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 35.0,
+          "predicted": 38.3,
+          "error": 3.3,
+          "traffic": "Medium",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 22.0,
+          "predicted": 20.0,
+          "error": -2.0,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 23.0,
+          "predicted": 26.5,
+          "error": 3.5,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 38.0,
+          "predicted": 41.6,
+          "error": 3.6,
+          "traffic": "Jam",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 17.0,
+          "predicted": 22.9,
+          "error": 5.9,
+          "traffic": "Jam",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 33.0,
+          "predicted": 26.9,
+          "error": -6.1,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 15.6,
+          "error": -3.4,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 47.0,
+          "predicted": 42.1,
+          "error": -4.9,
+          "traffic": "High",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 32.0,
+          "predicted": 36.9,
+          "error": 4.9,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 26.0,
+          "predicted": 23.1,
+          "error": -2.9,
+          "traffic": "Medium",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 18.0,
+          "predicted": 22.7,
+          "error": 4.7,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 28.8,
+          "error": 0.8,
+          "traffic": "Medium",
+          "weather": "Windy"
+        },
+        {
+          "actual": 23.0,
+          "predicted": 28.1,
+          "error": 5.1,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 15.8,
+          "error": -3.2,
+          "traffic": "Low",
+          "weather": "Windy"
+        },
+        {
+          "actual": 49.0,
+          "predicted": 42.1,
+          "error": -6.9,
+          "traffic": "Jam",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 24.0,
+          "predicted": 22.5,
+          "error": -1.5,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 10.0,
+          "predicted": 13.1,
+          "error": 3.1,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 24.6,
+          "error": -3.4,
+          "traffic": "Low",
+          "weather": "Fog"
+        },
+        {
+          "actual": 49.0,
+          "predicted": 41.7,
+          "error": -7.3,
+          "traffic": "Jam",
+          "weather": "Windy"
+        },
+        {
+          "actual": 13.0,
+          "predicted": 16.8,
+          "error": 3.8,
+          "traffic": "Medium",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 30.1,
+          "error": 2.1,
+          "traffic": "High",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 14.0,
+          "predicted": 17.1,
+          "error": 3.1,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 43.0,
+          "predicted": 46.2,
+          "error": 3.2,
+          "traffic": "Jam",
+          "weather": "Fog"
+        },
+        {
+          "actual": 16.0,
+          "predicted": 22.1,
+          "error": 6.1,
+          "traffic": "Jam",
+          "weather": "Stormy"
+        },
+        {
+          "actual": 19.0,
+          "predicted": 22.7,
+          "error": 3.7,
+          "traffic": "Low",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 20.0,
+          "predicted": 19.6,
+          "error": -0.4,
+          "traffic": "Low",
+          "weather": "Sunny"
+        },
+        {
+          "actual": 32.0,
+          "predicted": 32.5,
+          "error": 0.5,
+          "traffic": "High",
+          "weather": "Fog"
+        },
+        {
+          "actual": 21.0,
+          "predicted": 24.5,
+          "error": 3.5,
+          "traffic": "Low",
+          "weather": "Cloudy"
+        },
+        {
+          "actual": 36.0,
+          "predicted": 30.3,
+          "error": -5.7,
+          "traffic": "Medium",
+          "weather": "Sandstorms"
+        },
+        {
+          "actual": 28.0,
+          "predicted": 21.0,
+          "error": -7.0,
+          "traffic": "Low",
+          "weather": "Windy"
+        }
+      ],
+      "error_histogram": [
+        {
+          "bucket": "-25 to -15",
+          "count": 7
+        },
+        {
+          "bucket": "-15 to -10",
+          "count": 74
+        },
+        {
+          "bucket": "-10 to -6",
+          "count": 516
+        },
+        {
+          "bucket": "-6 to -3",
+          "count": 1437
+        },
+        {
+          "bucket": "-3 to 0",
+          "count": 2367
+        },
+        {
+          "bucket": "0 to 3",
+          "count": 2535
+        },
+        {
+          "bucket": "3 to 6",
+          "count": 1707
+        },
+        {
+          "bucket": "6 to 10",
+          "count": 430
+        },
+        {
+          "bucket": "10 to 15",
+          "count": 44
+        },
+        {
+          "bucket": "15 to 25",
+          "count": 0
+        }
+      ],
+      "is_active": true,
+      "trained_at": "2026-12-30T08:26:51.901522+00:00"
+    }
+  ]
+}
