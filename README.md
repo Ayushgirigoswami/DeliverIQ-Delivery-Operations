@@ -1,205 +1,249 @@
 # DeliverIQ — AI-Powered Food Delivery Intelligence & Operations Platform
 
-> An intelligent delivery operations platform that predicts order arrival times, detects delay risks before they breach SLAs, recommends optimal delivery riders, and automates operational workflows for multi-restaurant teams using Machine Learning and Forward Deployed Engineering (FDE).
+> **One-line summary:** DeliverIQ predicts food delivery times using machine learning, detects delay risks before SLAs are missed, explains *why* an order will be late, recommends the best rider, and automates duplicate-free alerts for multi-restaurant operations.
 
 [![Python 3.11](https://img.shields.io/badge/Python-3.11-047857?style=flat-square)](https://www.python.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.116-0F172A?style=flat-square)](https://fastapi.tiangolo.com/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-Backend-0F172A?style=flat-square)](https://fastapi.tiangolo.com/)
 [![XGBoost](https://img.shields.io/badge/XGBoost-R%C2%B2%200.8262-047857?style=flat-square)](https://xgboost.readthedocs.io/)
 [![Tests](https://img.shields.io/badge/Pytest-7%2F7%20passing-047857?style=flat-square)](#run-automated-tests)
 
 ---
 
+## Table of Contents
+
+1. [Problem Statement](#1-problem-statement)
+2. [Real-World Example](#2-real-world-example-how-deliveriq-helps)
+3. [Solution](#3-solution)
+4. [Tech Stack](#4-tech-stack)
+5. [Architecture Diagram](#5-architecture-diagram)
+6. [How It Works (End-to-End Flow)](#6-how-it-works-end-to-end-flow)
+7. [Workflow & ML Pipeline Diagrams](#7-workflow--ml-pipeline-diagrams)
+8. [Impact & Real Results](#8-impact--real-results)
+9. [Dashboard Modules](#9-dashboard-modules)
+10. [Quick Start & API Docs](#10-quick-start--api-docs)
+11. [Free Cloud Deployment (Render + Postgres)](#11-free-cloud-deployment-render--postgres)
+12. [Known Dataset Limitations](#12-known-dataset-limitations)
+
+---
+
 ## 1. Problem Statement
 
-Food delivery companies and restaurants lose customer trust and operational efficiency due to disconnected systems and reactive monitoring:
+Restaurants and food delivery platforms lose customer trust and revenue because they react to delays **after** orders are already late:
 
-- **Inaccurate delivery estimates:** Static promised ETAs ignore live traffic density, weather severity, batching load, rider profile, and order hour.
-- **Unexpected delays:** Restaurant managers cannot spot which orders are likely to arrive late until customers complain.
-- **Manual monitoring:** Staff must track orders, rider load, and SLA drift manually across tabs or spreadsheets.
-- **Suboptimal rider allocation:** Dispatch assignments often ignore rider distance to the restaurant, active order load, rating, and vehicle condition.
-- **Limited operational visibility:** No centralized console to analyze city, traffic, weather, and prediction-vs-actual performance.
-- **Disconnected systems:** POS/order intake, ML predictions, alerts, and notifications operate independently without reliable API integration.
-
-### Real-World Example *(Illustrative Scenario)*
-
-Suppose **Pizza Hub Mumbai** receives a new order during a rainy evening rush:
-
-| Field | Value |
-|-------|-------|
-| Order ID | `ORD-1025` |
-| Distance | `7.2 km` |
-| Weather / Traffic | `Stormy` / `Jam` |
-| Batched Deliveries | `2 extra drops` |
-| Promised SLA | `28 min` |
-
-Without intelligence, the kitchen treats `ORD-1025` like a normal `28 min` order until it is already late.
-
-With **DeliverIQ**:
-1. **ML Prediction:** Estimates delivery time (e.g., `39.2 min`, 80% interval, `+11.2 min` expected delay → **`HIGH` Risk**).
-2. **Local Explanation (TreeSHAP):** Highlights exact drivers (e.g., batched deliveries, vehicle condition, rider rating, traffic/weather).
-3. **Automated Workflow:** Creates a **single idempotent delay alert**, evaluates per-restaurant rules, and logs an audit trail.
-4. **Rider Recommendation:** Scores available riders by proximity, workload, rating, and vehicle fit, recommending the best match.
-5. **Operator Action:** Manager approves rider assignment and/or updates the customer ETA to the suggested value in one click.
-6. **Feedback Loop:** Once delivered, actual delivery time is recorded alongside the predicted ETA to track real-world prediction error.
+| Operational Problem | Why It Hurts |
+|---------------------|--------------|
+| **Inaccurate ETAs** | Static promises (like "30 min for everyone") ignore traffic, rain, distance, batching, and rider condition. |
+| **Surprise late deliveries** | Managers only discover an order is delayed when a customer complains. |
+| **Manual tracking** | Staff manually watch order queues and rider load across disconnected tools. |
+| **Poor rider assignment** | Dispatch often ignores rider proximity, active order workload, rating, and vehicle fit. |
+| **No visibility into performance** | Teams lack one place to track on-time rate, city/weather delays, and prediction accuracy. |
+| **Disconnected systems** | External POS orders, ML models, alerts, and notifications do not talk to each other reliably. |
 
 ---
 
-## 2. Solution
+## 2. Real-World Example *(How DeliverIQ Helps)*
 
-**DeliverIQ** turns historical delivery records into automated operational decisions rather than stopping at standalone ML metrics. It unifies:
+> *Illustrative walkthrough using real XGBoost model behavior on the Zomato dataset.*
 
-- **Leak-free ML ETA Prediction:** Shared training/serving feature pipeline comparing 4 regression models on a chronological split, complete with 80% prediction intervals and TreeSHAP local explanations.
-- **Configurable Delay Risk Engine:** Per-restaurant SLA thresholds (`medium_delay_threshold`, `high_delay_threshold`) classify every order as `LOW`, `MEDIUM`, or `HIGH` risk.
-- **Idempotent Automated Alerts & Background Worker:** Database-enforced unique constraint on `(order_id, risk_level)` guarantees repeated predictions never spam duplicate alerts; an async worker continuously monitors active orders and retries failed webhooks.
-- **Smart Rider Assignment:** Multi-factor scoring ranks riders by distance, active jobs, rating, availability, and vehicle fit, while tracking recommended dispatches vs manual overrides.
-- **Enterprise POS Integration Layer (FDE):** API-key authenticated inbound order webhooks (`POST /api/integrations/webhook/order`) with sliding-window rate limiting, idempotent `external_order_id` replay handling, event logs, and latency tracking.
-- **Multi-Restaurant Tenant Isolation (RBAC):** JWT authentication separating platform admins from single-restaurant managers.
-- **Operations Replay Simulator:** Replays unseen held-out rows from `Zomato Dataset.csv` across 4 stress-test scenarios (clearly tagged `SIM`).
+Imagine **Pizza Hub Mumbai** receives order **`ORD-1025`** during a stormy evening rush:
 
----
+- **Distance:** `9.3 km`
+- **Weather / Traffic:** `Stormy` / `Jam`
+- **Batched Deliveries:** `2 extra drops`
+- **Assigned Rider Profile:** `4.0★` rating, vehicle condition `0/2`, age `34`
+- **Promised SLA:** `28 minutes`
 
-## 3. Tech Stack
+### Without DeliverIQ
+The order sits in the queue with a static `28 min` promise. Staff only realize it is late after 30+ minutes have passed.
 
-| Layer | Technology |
-|-------|------------|
-| **Backend API** | Python 3.11, FastAPI, Uvicorn, Pydantic v2 |
-| **Database & ORM** | SQLAlchemy 2.0 (PostgreSQL / Supabase ready + zero-config SQLite fallback) |
-| **Machine Learning** | Pandas, NumPy, Scikit-learn, XGBoost, Joblib |
-| **Explainability** | XGBoost TreeSHAP (`pred_contribs=True`) + ablation fallback |
-| **Frontend Dashboard** | HTML5, CSS3, Vanilla JavaScript (SPA), Chart.js, inline monochrome SVGs |
-| **Auth & Security** | JWT (`PyJWT`), `bcrypt` password hashing, per-tenant `X-API-Key` |
-| **Automation** | Python `asyncio` background operations worker |
-| **API Docs** | OpenAPI / Swagger UI (`/docs`), ReDoc (`/redoc`) |
-| **Testing** | Pytest, FastAPI `TestClient` (`httpx`) |
-| **Deployment** | Docker, Docker Compose (PostgreSQL 16), Render (`render.yaml`) |
+### With DeliverIQ
+1. **ML ETA Prediction:** Predicts **`39.2 min`** (80% interval shown, **`+11.2 min` expected delay**).
+2. **Root-Cause Explanation (TreeSHAP):** Shows *exactly* what drove the delay (`batched deliveries: +3.8m`, `vehicle condition 0/2: +2.87m`, `rider rating 4.0★: +2.32m`).
+3. **Risk Classification:** Flags the order as **`HIGH` risk** based on Pizza Hub's delay threshold.
+4. **Idempotent Alert & Rules:** Creates **one** alert (even if retried multiple times) and triggers configured escalation rules.
+5. **Smart Rider Recommendation:** Scores available riders and suggests the closest, lowest-workload, highest-rated rider.
+6. **Manager Action:** With one click, the manager assigns the recommended rider and/or updates the customer ETA to the suggested value.
+7. **Continuous Learning Signal:** When delivered, actual time is saved alongside predicted time to track real prediction error.
 
 ---
 
-## 4. Architecture & Workflow Pipeline
+## 3. Solution
 
-### System Architecture
+DeliverIQ transforms historical delivery data into **automated daily operations** — not just a standalone ML notebook:
+
+- **Real ML ETA Engine:** Compares 4 regression models on a leak-free chronological split, exposes 80% uncertainty ranges, and explains every single prediction with **TreeSHAP**.
+- **Configurable Delay Risk Engine:** Each restaurant sets its own `medium_delay_threshold` and `high_delay_threshold`.
+- **Idempotent Alerting & Automation Worker:** Database unique constraint guarantees zero duplicate alerts; an async background worker checks active orders and retries failed webhooks.
+- **Smart Rider Scoring:** Transparent 0–100 score combining distance, active orders, availability, rating, and vehicle condition (with manual override tracking).
+- **Enterprise POS Integration (FDE):** API-key authenticated webhook (`POST /api/integrations/webhook/order`) with rate limiting, idempotent replay handling, latency tracking, and event logs.
+- **Multi-Restaurant Isolation (RBAC):** JWT login separates platform admins from single-restaurant managers.
+- **Operations Replay Simulator:** Replays unseen rows from the Zomato test set across 4 scenarios (clearly tagged `SIM`) for live demos.
+
+---
+
+## 4. Tech Stack
+
+| Layer | Technology | Role in DeliverIQ |
+|-------|------------|-------------------|
+| **Backend API** | Python 3.11, FastAPI, Uvicorn, Pydantic v2 | REST APIs, validation, async worker, Swagger `/docs` |
+| **Database & ORM** | SQLAlchemy 2.0, PostgreSQL / SQLite | 12 relational tables (PostgreSQL/Supabase ready, SQLite fallback) |
+| **Machine Learning** | Pandas, NumPy, Scikit-learn, XGBoost, Joblib | Cleaning, shared feature engineering, training & model persistence |
+| **Explainability** | XGBoost TreeSHAP (`pred_contribs=True`) | Per-order minute-level factor contributions |
+| **Frontend Dashboard** | HTML5, CSS3, Vanilla JS (SPA), Chart.js | 8-view operations console with clean slate/emerald UI |
+| **Security & Auth** | `PyJWT`, `bcrypt`, `X-API-Key` | RBAC login, tenant isolation & POS webhook authentication |
+| **Testing** | Pytest, FastAPI `TestClient` (`httpx`) | Automated integration, leakage & idempotency tests |
+| **Deployment** | Render, Docker, Docker Compose | Native Python cloud deploy + local PostgreSQL container setup |
+
+---
+
+## 5. Architecture Diagram
 
 ```mermaid
 flowchart LR
-    A["Restaurant POS / External Order"] -->|X-API-Key Webhook| B["FastAPI Backend"]
-    U["Operations Manager"] -->|JWT / Dashboard| B
-    B --> C[("PostgreSQL / SQLite (12 Tables)")]
-    B --> D["Shared Feature Pipeline (ml/features.py)"]
-    D --> E["Active ML Model (XGBoost / RF / DT / LR)"]
-    E --> F["Delay Risk Engine (Tenant Thresholds)"]
-    F -->|HIGH / MEDIUM| G["Idempotent Alert Engine (Unique Key)"]
-    F -->|LOW| H["Normal Order Monitoring"]
-    G --> I["Automation Rules & Worker"]
-    I --> J["Smart Rider Scorer"]
-    G --> K["Operations Dashboard"]
-    J --> K
-    I -->|Outbound Webhook & Retry| A
-    C --> L["Analytics & Monitoring"]
+    POS["External POS / Order System"] -->|"POST + X-API-Key"| API["FastAPI Backend"]
+    MGR["Restaurant Manager"] -->|"JWT / Web Dashboard"| API
+
+    API --> DB[("PostgreSQL / SQLite (12 Tables)")]
+    API --> FE["Shared Feature Pipeline (ml/features.py)"]
+    FE --> ML["Active ML Model (XGBoost / RF / DT / LR)"]
+
+    ML --> RISK["Delay Risk Engine (Tenant SLA Rules)"]
+    RISK -->|"LOW Risk"| MON["Normal Order Monitoring"]
+    RISK -->|"MEDIUM / HIGH"| ALERT["Idempotent Alert Engine (Unique Key)"]
+
+    ALERT --> WORKER["Automation Rules & Async Worker"]
+    WORKER --> RIDER["Smart Rider Scorer (0-100 Score)"]
+    ALERT --> UI["Operations Dashboard"]
+    RIDER --> UI
+    WORKER -->|"Outbound Webhook & Auto-Retry"| POS
+    DB --> ANALYTICS["Analytics & Pred-vs-Actual Monitoring"]
 ```
 
-### ML Training-to-Serving Pipeline
+---
+
+## 6. How It Works (End-to-End Flow)
+
+1. **Order Arrives:** A user creates an order on the dashboard or an external POS posts JSON to `/api/integrations/webhook/order` using its restaurant `X-API-Key`.
+2. **Validation & Distance:** Pydantic validates fields and Haversine math computes `distance_km` from GPS coordinates.
+3. **Shared Feature Engineering:** `ml/features.py` builds the exact same 26 features used during training (eliminating training/serving skew).
+4. **Live ML Inference:** `MLService` (loaded once on startup) runs XGBoost to return `predicted_eta_min`, an **80% confidence interval**, and **TreeSHAP** top delay drivers.
+5. **Risk & Idempotent Alerting:** Predicted delay (`predicted - promised`) is checked against that restaurant's thresholds. For `MEDIUM` or `HIGH` risk, one unique alert is created (`idempotency_key = order:{id}:risk:{risk}`).
+6. **Automation & Rider Ranking:** Active rules run, failed webhooks are queued for background retry, and available riders are scored and attached to the alert.
+7. **Operator Action & Order Lifecycle:** Manager moves the order through `PLACED → PREPARING → READY → PICKED_UP → DELIVERED`, assigns a rider (or overrides), or updates the customer ETA.
+8. **Monitoring Feedback Loop:** When marked `DELIVERED`, the actual delivery duration is saved and `prediction_error_min` updates rider stats and live accuracy charts.
+
+### API Request / Response Sequence
+
+```mermaid
+sequenceDiagram
+    participant C as POS / Dashboard
+    participant A as FastAPI Backend
+    participant M as MLService (XGBoost)
+    participant O as Risk & Rider Engine
+    participant D as PostgreSQL / SQLite
+
+    C->>A: POST /api/orders (or /webhook/order)
+    A->>A: Validate Pydantic + X-API-Key + Rate Limit
+    A->>D: Save Order (status = PLACED)
+    A->>M: Run feature pipeline & predict ETA
+    M-->>A: ETA + 80% interval + TreeSHAP factors
+    A->>O: Check SLA thresholds & score riders
+    O->>D: Save idempotent DelayAlert + WorkflowLog
+    A-->>C: JSON (order, prediction, alert, recommended_rider)
+```
+
+---
+
+## 7. Workflow & ML Pipeline Diagrams
+
+### ML Training-to-Serving Pipeline (Zero Leakage)
 
 ```mermaid
 flowchart TD
-    R["Raw Zomato Dataset.csv (45,584 rows, 20 cols)"] --> C["Data Cleaning: Excel times, GPS deltas, typos, nulls"]
-    C --> S["Chronological 80/20 Split (Train 36,467 / Test 9,117)"]
-    S --> F["Feature Engineering: Haversine km, cyclical hour, interactions, train-only baselines"]
-    F --> M["Train & Compare: LR, Decision Tree, Random Forest, XGBoost"]
-    M --> E["Evaluate on 9,117 Unseen Rows: MAE, RMSE, R2, MAPE, Slices"]
-    E --> B["Select Best Model: XGBoost (RMSE 3.951 min)"]
-    B --> P["Save Artifacts: models/*.joblib, metadata, analytics, simulator pool"]
-    P --> API["FastAPI Inference: ETA, 80% Interval, TreeSHAP Factors"]
+    RAW["Raw Zomato Dataset.csv (45,584 rows, 20 cols)"] --> CLN["Data Cleaning: Excel decimal times, GPS abs/deltas, city typo fix, null handling"]
+    CLN --> SPL["Chronological 80/20 Split (Train: 36,467 / Test: 9,117)"]
+    SPL --> ENG["Feature Engineering: Haversine km, cyclical hour, interactions, train-only smoothed baselines"]
+    ENG --> TRN["Train 4 Models: Linear Regression, Decision Tree, Random Forest, XGBoost"]
+    TRN --> EVL["Evaluate on 9,117 Unseen Future Rows: MAE, RMSE, R2, MAPE, Slices"]
+    EVL --> SEL["Select Best Model: XGBoost (RMSE = 3.951 min)"]
+    SEL --> SAV["Save Artifacts: models/*.joblib, metadata, analytics, simulator pool"]
+    SAV --> SRV["FastAPI Startup Load + 1-Row Self-Check (Auto-Retrain on Drift)"]
 ```
 
-### Order Operations Workflow
+### Order Lifecycle & Escalation Flow
 
 ```mermaid
 flowchart LR
-    O["Order PLACED"] --> P["ML Predict ETA & Delay Risk"]
-    P -->|Delay Above Threshold| AL["Create Idempotent Alert & Run Rules"]
-    AL --> RD["Recommend Rider & Suggested ETA"]
-    RD --> AP["Manager Approves, Assigns, or Overrides"]
-    AP --> ST["PREPARING -> READY -> PICKED_UP -> DELIVERED"]
-    P -->|On Track| ST
-    ST --> FB["Record Actual Time & Prediction Error"]
+    P1["Order PLACED"] --> PR["ML ETA Prediction"]
+    PR -->|"Delay Below Threshold"| OK["Normal Queue"]
+    PR -->|"Delay Above Threshold"| AL["Idempotent Delay Alert"]
+    AL --> RR["Best Rider + Suggested ETA"]
+    RR --> MG["Manager Approves / Assigns / Overrides"]
+    OK --> LF["PREPARING -> READY -> PICKED_UP -> DELIVERED"]
+    MG --> LF
+    LF --> OB["Record Actual Time & Prediction Error"]
 ```
 
 ---
 
-## 5. Impact & Results
+## 8. Impact & Real Results
 
-### Real Model Evaluation (Chronological 80/20 Split — Zero Leakage)
+### Real Model Comparison (Chronological 80/20 Split — Unseen Future Days)
 
-All models were trained on **36,467** earlier orders (`2022-02-11` → `2022-03-29`) and evaluated on **9,117** unseen future orders (`2022-03-29` → `2022-04-06`). Target `Time_taken (min)` and future data are strictly excluded from input features; historical city/traffic baselines are fit **only on the training split**.
+- **Training set:** `36,467` orders (`2022-02-11` → `2022-03-29`)
+- **Test set:** `9,117` unseen future orders (`2022-03-29` → `2022-04-06`)
+- **Zero leakage:** Target `Time_taken (min)` is never used as input; medians and historical city/traffic baselines are fit **only on the training split**.
 
-| Model | MAE (min) | RMSE (min) | R² Score | MAPE | Fit Time |
-|-------|----------:|-----------:|---------:|-----:|---------:|
-| Linear Regression *(baseline)* | 4.788 | 6.052 | 0.5922 | 21.3% | 0.23s |
-| Decision Tree Regressor | 3.357 | 4.240 | 0.7998 | 14.5% | 0.86s |
-| Random Forest Regressor | 3.211 | 4.009 | 0.8210 | 13.9% | 9.72s |
-| **XGBoost Regressor *(active)*** | **3.166** | **3.951** | **0.8262** | **13.7%** | 2.46s |
+| Model | MAE (min) | RMSE (min) | R² Score | MAPE | Fit Time | Size on Disk |
+|-------|----------:|-----------:|---------:|-----:|---------:|-------------:|
+| Linear Regression *(baseline)* | 4.788 | 6.052 | 0.5922 | 21.3% | 0.23s | 0.01 MB |
+| Decision Tree Regressor | 3.357 | 4.240 | 0.7998 | 14.5% | 0.86s | 0.04 MB |
+| Random Forest Regressor | 3.211 | 4.009 | 0.8210 | 13.9% | 9.72s | 10.56 MB |
+| **XGBoost Regressor *(active)*** | **3.166** | **3.951** | **0.8262** | **13.7%** | **2.46s** | **1.05 MB** |
 
-### Quantified Improvement Over Baseline
+### Key Measured Improvements
 
-- **MAE reduced by 33.9%** (`4.788` → `3.166 min`, saving **1.62 min** average error per order) compared to Linear Regression.
-- **RMSE reduced by 34.7%** (`6.052` → `3.951 min`), cutting large estimation misses during peak/storm surges.
-- **R² improved by +0.2340** (`0.5922` → `0.8262`), explaining **82.6%** of delivery-time variance on unseen future days.
-- **Zero rows lost during cleaning:** Handled all **45,584** records across **22 cities** and **1,320 unique riders**, including `4,068` Excel decimal `Time_Orderd` entries, `4,127` decimal `Time_Order_picked` entries, `34,087` `Metropolitian` typos, and `3,640` zero-origin / negative-flipped GPS rows.
-
-### Operational & Engineering Impact
-
-- **Proactive Delay Triage:** Converts raw ETA predictions into risk tiers, human-readable root causes, and one-click recovery actions.
-- **Alert Reliability:** Unique database constraint prevents duplicate alerts even under repeated webhook retries or manual re-predictions.
-- **End-to-End Integration:** External POS systems receive ETA, delay risk, alert status, and recommended rider in a single authenticated API call with rate limiting and latency logging.
-- **Model Governance:** Live model switching, segment-level slice monitoring (traffic, weather, city tier), and continuous predicted-vs-actual error tracking.
-- **Verified Quality:** `7/7` automated `pytest` tests covering feature parsing, leakage checks, TreeSHAP explanations, idempotent alerts, POS webhook auth/replay, RBAC tenant isolation, and simulator replays.
-
-### Known Dataset Limitations
-
-`Zomato Dataset.csv` contains historical order timestamps, coordinates, weather, traffic, rider demographics, and actual delivery times. It does **not** include:
-- Live rider GPS positions or real-time availability
-- Restaurant-specific customer SLA promises
-- Live customer SMS/WhatsApp delivery events
-
-DeliverIQ addresses these honestly via configurable tenant settings, external webhook endpoints, and clearly labeled `SIM` workflows.
+- **MAE reduced by 33.9%** (`4.788` → `3.166 min`, saving **1.62 minutes** average error per order vs baseline).
+- **RMSE reduced by 34.7%** (`6.052` → `3.951 min`), cutting large estimation misses during peak/storm hours.
+- **R² improved by +0.2340** (`0.5922` → `0.8262`), explaining **82.6%** of delivery-time variance on future unseen dates.
+- **100% dataset retention:** Cleaned all **45,584 rows** across **22 cities** and **1,320 riders** — fixing `4,068` Excel decimal `Time_Orderd` entries, `4,127` decimal `Time_Order_picked` entries, `34,087` `Metropolitian` typos, and `431`/`162` flipped negative GPS coordinates.
+- **Automated Verification:** **7/7 `pytest` tests passing** (feature parsing, leakage check, TreeSHAP factors, idempotent alerts, POS webhook auth/replay, RBAC tenant isolation, simulator tagging).
 
 ---
 
-## 6. Core Modules & File Map
+## 9. Dashboard Modules
 
-| Module | Key Files | Purpose |
-|--------|-----------|---------|
-| **ML Pipeline** | `ml/features.py`, `ml/train.py`, `app/ml_service.py` | Shared cleaning, feature engineering, training, model registry & TreeSHAP inference |
-| **API & DB Schema** | `app/main.py`, `app/models.py`, `app/database.py`, `app/auth.py` | 12 SQLAlchemy tables, JWT RBAC, API keys, Swagger/OpenAPI |
-| **Operations Engine** | `app/services/operations.py`, `app/routers/orders.py`, `alerts.py`, `riders.py` | Risk engine, idempotent alerts, rider scoring & order lifecycle |
-| **Automation Worker** | `app/services/worker.py`, `app/routers/rules.py` | Periodic SLA drift checks, rule logs & webhook retry handling |
-| **Integrations (FDE)** | `app/routers/integrations.py` | Inbound POS webhook, sliding-window rate limit & event logs |
-| **Simulator** | `app/services/simulator.py`, `app/routers/simulator.py` | Real unseen Zomato test-set replay across 4 operational scenarios |
-| **Dashboard SPA** | `static/index.html`, `static/css/styles.css`, `static/js/app.js` | 8-view slate/emerald operations console with Chart.js visualizations |
-| **Tests** | `tests/test_deliveriq.py` | End-to-end automated verification suite |
+| View | What You Can Do |
+|------|-----------------|
+| **Overview** | Live KPIs, active delay alert actions, active order queue, restaurant comparison & pred-vs-actual charts |
+| **Orders** | Filter orders, create order with **live ML ETA preview**, step through lifecycle, record actual delivery time |
+| **Alerts & Rules** | Action idempotent alerts, configure per-restaurant automation rules, inspect workflow logs & run worker manually |
+| **Riders** | Toggle availability, inspect active load & on-time rate, test smart rider scoring, audit overrides |
+| **ML Engine** | Real 4-model comparison table, **live model switcher**, scatter/error/importance charts, slice accuracy & **What-If ETA Predictor** |
+| **Analytics** | Full 45,584-row Zomato insights (daily volume, city, traffic, weather, hour, vehicle & festival impact) |
+| **Simulator (`SIM`)** | Replay real unseen Zomato test rows under 4 stress scenarios (*Normal*, *Storm + Jam*, *Festival Surge*, *Rider Crunch*) |
+| **Integrations & API** | Test live `X-API-Key` POS webhook, rotate keys, manage restaurant tenants & inspect webhook latency logs |
 
 ---
 
-## 7. Quick Start (Windows / PowerShell)
+## 10. Quick Start & API Docs
 
-### Option 1 — One-click launcher
-Double-click `start.bat` (or run `.\start.bat` in PowerShell).
-
-### Option 2 — Manual commands
+### Local Setup (Windows / PowerShell)
 ```powershell
-# 1. Inspect dataset (optional EDA)
+# 1. Optional EDA across all 45,584 rows
 python3.11 scripts/eda.py
 
-# 2. Train & compare all 4 ML models on Zomato Dataset.csv
+# 2. Train & evaluate all 4 models
 python3.11 ml/train.py
 
-# 3. Start the server
+# 3. Start DeliverIQ (or double-click start.bat)
 python3.11 -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
 Open:
-- **Operations Dashboard:** `http://localhost:8000`
-- **Swagger API Docs:** `http://localhost:8000/docs`
+- **Dashboard:** `http://localhost:8000`
+- **Swagger UI:** `http://localhost:8000/docs`
+- **ReDoc:** `http://localhost:8000/redoc`
 - **Health Check:** `http://localhost:8000/api/health`
 
 ### Run Automated Tests
@@ -209,27 +253,65 @@ python3.11 -m pytest -v
 
 ### Demo Accounts (RBAC & Multi-Restaurant Isolation)
 
-| Role | Email | Password | Scope |
-|------|-------|----------|-------|
+| Role | Email | Password | Access |
+|------|-------|----------|--------|
 | Platform Admin | `admin@deliveriq.ai` | `admin123` | All restaurants |
 | Manager | `manager@pizzahub.in` | `manager123` | Pizza Hub Mumbai only |
 | Manager | `manager@spiceroute.in` | `manager123` | Spice Route Bengaluru only |
 
-*(You can browse the dashboard immediately before signing in, then click **Sign In** in the top bar to test tenant isolation.)*
+### Key Project Structure
+```text
+deliveriq/
+├── app/
+│   ├── main.py                # FastAPI entrypoint, lifespan & SPA mount
+│   ├── config.py              # Env configuration (SQLite default / Postgres ready)
+│   ├── database.py            # SQLAlchemy 2.0 engine & session
+│   ├── models.py              # 12 ORM tables (unique idempotency constraint)
+│   ├── schemas.py             # Pydantic v2 validation schemas
+│   ├── auth.py                # JWT, bcrypt, RBAC & X-API-Key checks
+│   ├── ml_service.py          # Inference, 80% interval, TreeSHAP & self-check
+│   ├── routers/               # REST API route modules
+│   └── services/              # Risk engine, rider scorer, worker, simulator, seed
+├── ml/
+│   ├── features.py            # Shared cleaning & feature engineering
+│   └── train.py               # Chronological split & 4-model benchmark
+├── models/                    # Saved pipelines, metadata, analytics & sim pool
+├── static/                    # Slate/emerald HTML/CSS/JS + Chart.js dashboard
+├── scripts/eda.py             # Dataset exploration script
+├── tests/test_deliveriq.py    # 7 integration tests
+├── Dockerfile                 # Optional container build
+├── docker-compose.yml         # Local FastAPI + PostgreSQL 16 stack
+├── render.yaml                # Render Blueprint config
+└── start.bat                  # One-click Windows launcher
+```
 
 ---
 
-## 8. Deploy for Free (Render + Optional Supabase/Neon)
+## 11. Free Cloud Deployment (Render + Postgres)
+
+### Render (Native Python 3 — Free Tier)
+1. Sign in at **[render.com](https://render.com)** and connect this GitHub repo.
+2. Create a **New Web Service** from branch `main`:
+   - **Runtime:** `Python 3`
+   - **Build Command:** `pip install -r requirements.txt && python ml/train.py`
+   - **Start Command:** `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+   - **Health Check Path:** `/api/health`
+3. Add environment variables: `PYTHON_VERSION=3.11.9`, `APP_ENV=production`, `WORKER_ENABLED=true`, `SECRET_KEY`, and optional `DATABASE_URL` from **Supabase** or **Neon** PostgreSQL (leave empty to use SQLite).
 
 ### Docker Compose (Local FastAPI + PostgreSQL 16)
 ```powershell
 docker compose up --build
 ```
 
-### Render Free Web Service
-1. Push this repo to GitHub and create a **New Web Service** on **[Render](https://render.com)**.
-2. Set:
-   - **Build Command:** `pip install -r requirements.txt && python ml/train.py`
-   - **Start Command:** `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-   - **Health Check Path:** `/api/health`
-3. Add env vars: `PYTHON_VERSION=3.11.9`, `APP_ENV=production`, `WORKER_ENABLED=true`, `SECRET_KEY` (generated), and optional `DATABASE_URL` from **Supabase** or **Neon** PostgreSQL (leave unset to use SQLite).
+*(Note: Render uses native Python 3 by default; `Dockerfile` is included for optional container hosting on Render Docker, Railway, Fly.io, or AWS.)*
+
+---
+
+## 12. Known Dataset Limitations
+
+`Zomato Dataset.csv` contains historical timestamps, coordinates, weather, traffic, rider attributes, and actual delivery times, but does **not** include:
+- Live rider GPS positions or real-time queue acceptance
+- Real restaurant-specific customer SLA promises
+- Real customer SMS / WhatsApp delivery events
+
+DeliverIQ handles these transparently using configurable tenant SLAs, real webhook interfaces for external POS tools, and clearly labeled `SIM` workflows.
